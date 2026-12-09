@@ -1,7 +1,7 @@
 """AAP website v1.0 page builder. Run: python build.py  -> writes HTML into ./public"""
 from pathlib import Path
 OUT = Path(__file__).parent / "public"
-VER = "v1.1"
+VER = "v1.2"
 DOMAIN = "https://www.aiascendingpartners.com"
 NAV = [("index.html", "Home"), ("responsible-ai.html", "Responsible AI"),
        ("workflow-reengineering.html", "Workflow reengineering"), ("ai-native.html", "Becoming AI-native")]
@@ -19,7 +19,7 @@ def head(title, desc, path, ld=""):
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1.1">{ld}</head><body>
+<link rel="stylesheet" href="/assets/site.css?v=1.2">{ld}</head><body>
 <a class="skip" href="#main">Skip to content</a>"""
 
 
@@ -30,9 +30,8 @@ ORG = {"@type": ["Organization", "ProfessionalService"], "@id": DOMAIN + "/#org"
   "address": {"@type": "PostalAddress", "addressLocality": "Dublin", "addressCountry": "IE"},
   "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "Country", "name": "United Kingdom"}, {"@type": "Place", "name": "Europe"}],
   "knowsAbout": ["Responsible AI", "AI governance", "Trustworthy AI", "EU AI Act readiness", "NIST AI RMF", "ISO/IEC 42001", "Workflow reengineering", "AI-native operating models", "AI literacy", "Programme governance"],
-  "founder": {"@type": "Person", "@id": DOMAIN + "/#founder", "name": "Ajit Ahloowalia", "jobTitle": "Founder; Chief AI Officer (CAIO) and Programme Director", "url": "https://www.ahloowalia.com/",
-    "hasCredential": ["ISACA CGEIT", "PMI CPMAI+", "TOGAF 9.2", "PRINCE2 Practitioner", "ITIL 4 Foundation", "Lean Six Sigma Green Belt"]},
-  "sameAs": ["https://www.ahloowalia.com/"]}
+  "slogan": "Trustworthy AI, built into the work.",
+  "hasCredential": ["ISACA CGEIT", "PMI CPMAI+", "TOGAF 9.2", "PRINCE2 Practitioner", "ITIL 4 Foundation", "Lean Six Sigma Green Belt"]}
 def jsonld(path, title, desc, extra):
     url = DOMAIN + "/" + ("" if path == "index.html" else path)
     graph = [ORG, {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc, "inLanguage": "en-IE", "isPartOf": {"@id": DOMAIN + "/#site"}, "about": {"@id": DOMAIN + "/#org"}}]
@@ -69,8 +68,8 @@ DIALOG = """<dialog id="offer-dialog" aria-labelledby="offer-title"><div class="
 def page(path, title, desc, body, starters=False, ld=None):
     html = head(title, desc, path, jsonld(path, title, desc, ld)) + header(path) + f'<main id="main">{body}</main>' + FOOTER
     if starters: html += DIALOG
-    html += '<script src="/assets/site.js?v=1.1" defer></script>'
-    if starters: html += '<script src="/assets/starters.js?v=1.1" defer></script>'
+    html += '<script src="/assets/site.js?v=1.2" defer></script>'
+    if starters: html += '<script src="/assets/starters.js?v=1.2" defer></script>'
     html += "</body></html>\n"
     (OUT / path).write_text(html, encoding="utf-8")
 
@@ -136,9 +135,9 @@ home = """
 <div class="case reveal"><span class="tag">Financial services · Pillar bank</span><h3>Governance and delivery for a regulated transformation</h3><dl><dt>Focus</dt><dd>Programme governance, decision ownership and delivery assurance in a heavily regulated environment.</dd><dt>Outcome themes</dt><dd>Clearer accountability, faster decision cycles and stronger evidence for oversight.</dd></dl><p class="pending">Quantified outcomes will be published once validated with the client.</p></div>
 <div class="case reveal"><span class="tag">Telecommunications</span><h3>Digital transformation across operations and customer journeys</h3><dl><dt>Focus</dt><dd>Workflow redesign, programme leadership and change adoption across multiple business units.</dd><dt>Outcome themes</dt><dd>Reduced handoffs, better visibility of delivery and benefits tracked against baseline.</dd></dl><p class="pending">Quantified outcomes will be published once validated with the client.</p></div></div></div></section>
 
-<section id="about"><div class="wrap founder"><div class="reveal"><div class="eyebrow">About AAP</div><h2>Led by a practitioner who has run the programmes, not just advised on them.</h2>
-<p class="lead">AI Ascending Partners is led by <b>Ajit Ahloowalia</b>, a CAIO (Chief AI Officer), Programme Director, agent of change, AI governance lead and strategist, with experience across insurance, banking, capital markets, retail, telecommunications and intelligent enterprise transformation.</p>
-<div class="chips" aria-label="Selected credentials"><span>ISACA CGEIT</span><span>PMI CPMAI+</span><span>TOGAF 9.2</span><span>CXO Transform AI Governance &amp; Ethics Leader</span><span>AI ROI Black Belt</span><span>PRINCE2 Practitioner</span><span>ITIL 4</span><span>Lean Six Sigma Green Belt</span></div></div>
+<section id="about"><div class="wrap founder"><div class="reveal"><div class="eyebrow">About AAP</div><h2>Led by practitioners who have run the programmes, not just advised on them.</h2>
+<p class="lead">AI Ascending Partners is led by a team with <b>150+ combined years of experience</b>: a CAIO (Chief AI Officer), Programme Director, AI Governance lead and Strategist, with experience across Insurance, Banking, Capital Markets, Retail, Telecommunications &amp; Media and Intelligent Enterprise Transformation.</p>
+<div class="chips" aria-label="Selected team credentials"><span>ISACA CGEIT</span><span>PMI CPMAI+</span><span>TOGAF 9.2</span><span>CXO Transform AI Governance &amp; Ethics Leader</span><span>AI ROI Black Belt</span><span>PRINCE2 Practitioner</span><span>ITIL 4</span><span>Lean Six Sigma Green Belt</span></div></div>
 <div class="reveal"><div class="principle"><b>Measure it or it did not happen.</b><p>Every engagement starts with a baseline and ends with evidence.</p></div><div class="principle"><b>Shorten the path to value.</b><p>One workflow, ninety days, a decision. Then scale what works.</p></div><div class="principle"><b>Build governance in, don't bolt it on.</b><p>Controls designed into the workflow speed delivery up rather than slowing it down.</p></div></div></div></section>
 <section class="white"><div class="wrap"><div class="eyebrow">In brief</div><h2 style="margin-bottom:28px">Questions about AAP</h2>""" + faq_html(HOME_FAQ) + """</div></section>
 """ + CTA
@@ -243,7 +242,7 @@ contact = """
 <div class="contact-way"><div class="icon">✉</div><div><b>Email</b><br><a data-email></a></div></div>
 <div class="contact-way" ><div class="icon">☎</div><div><b>Book a call</b><br><a data-booking hidden>Choose a time that suits you</a><span class="legal">Online booking is coming soon. Use the form or email in the meantime.</span></div></div>
 <div class="contact-way"><div class="icon">⌖</div><div><b>Location</b><br>Dublin, Ireland. Working across Ireland, the UK and Europe.</div></div>
-<h3 style="margin-top:36px">What happens next</h3><ol style="color:var(--muted);padding-left:20px"><li>We review your note and reply within two working days.</li><li>A 45-minute diagnostic conversation with Ajit.</li><li>A short written summary of options and a suggested first step.</li></ol></div>
+<h3 style="margin-top:36px">What happens next</h3><ol style="color:var(--muted);padding-left:20px"><li>We review your note and reply within two working days.</li><li>A 45-minute diagnostic conversation.</li><li>A short written summary of options and a suggested first step.</li></ol></div>
 <form class="form" id="contact-form" method="POST" action="#">
 <div class="notice" id="sent" hidden role="status"><b>Thank you.</b> Your message has been sent. We'll be in touch within two working days.</div>
 <input type="hidden" name="_subject" value="New enquiry from aiascendingpartners.com"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="true"><input type="hidden" name="_next" value=""><input type="hidden" name="Interests" value="">
@@ -289,7 +288,7 @@ bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBo
 (OUT / "robots.txt").write_text("# AAP: public marketing site. Search and AI answer engines are welcome.\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: {DOMAIN}/sitemap.xml\n")
 (OUT / "llms.txt").write_text(f"""# AI Ascending Partners (AAP)
 
-> Dublin-based advisory firm for responsible and trustworthy AI governance, workflow reengineering and the journey to an AI-native operating model. Led by Ajit Ahloowalia (CAIO, Programme Director, AI governance lead). Serves Ireland, the UK and Europe. Contact: info@aiascendingpartners.com
+> Dublin-based advisory firm for responsible and trustworthy AI governance, workflow reengineering and the journey to an AI-native operating model. Led by a team with 150+ combined years of experience: a CAIO (Chief AI Officer), Programme Director, AI Governance lead and Strategist. Serves Ireland, the UK and Europe. Contact: info@aiascendingpartners.com
 
 ## Services
 - [Responsible & Trustworthy AI]({DOMAIN}/responsible-ai.html): AI inventory, risk and control register, policy, evaluation, accountability charter, EU AI Act readiness (with your legal advisers). Frameworks: NIST AI RMF, ISO/IEC 42001, COBIT 2019.
