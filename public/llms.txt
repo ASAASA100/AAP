@@ -1,0 +1,16 @@
+# AI Ascending Partners (AAP)
+
+> Dublin-based advisory firm for responsible and trustworthy AI governance, workflow reengineering and the journey to an AI-native operating model. Led by Ajit Ahloowalia (CAIO, Programme Director, AI governance lead). Serves Ireland, the UK and Europe. Contact: info@aiascendingpartners.com
+
+## Services
+- [Responsible & Trustworthy AI](https://www.aiascendingpartners.com/responsible-ai.html): AI inventory, risk and control register, policy, evaluation, accountability charter, EU AI Act readiness (with your legal advisers). Frameworks: NIST AI RMF, ISO/IEC 42001, COBIT 2019.
+- [Workflow reengineering](https://www.aiascendingpartners.com/workflow-reengineering.html): redesign one workflow to assist, augment and automate; 90-day proof of value (baseline, design, prove, decide).
+- [Becoming AI-native](https://www.aiascendingpartners.com/ai-native.html): five-stage journey (Explore, Assist, Augment, Automate, AI-native); maturity assessment, operating model, AI literacy.
+
+## Key facts
+- Engagements start with a diagnostic conversation, then a 90-day proof of value on one workflow.
+- Principles: measure it or it did not happen; shorten the path to value; build governance in, do not bolt it on.
+- AAP does not certify legal compliance; legal classification is confirmed with the client's legal advisers.
+
+## Contact
+- [Contact and booking](https://www.aiascendingpartners.com/contact.html)
