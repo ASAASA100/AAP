@@ -1,4 +1,4 @@
-# AAP — aiascendingpartners.com (v1.1)
+# AAP — ascendingaipartners.com (v1.3)
 
 Static marketing site for AI Ascending Partners: Responsible & Trustworthy AI, workflow reengineering, becoming AI-native.
 
@@ -10,6 +10,6 @@ Static marketing site for AI Ascending Partners: Responsible & Trustworthy AI, w
 Render build: `python3 build.py && bash render-build.sh`, publish `./public`. Auto-deploys on push to `main`.
 
 Config: `AAP_CONFIG` at the top of `public/assets/site.js` (contact email, booking link).
-Contact form posts to FormSubmit → info@aiascendingpartners.com (first submission triggers a one-time activation email).
+Contact form posts to FormSubmit → info@ascendingaipartners.com (first submission triggers a one-time activation email).
 
 SEO/GEO: per-page titles, descriptions, canonical, Open Graph, JSON-LD (Organization, ProfessionalService, Service, FAQPage, BreadcrumbList), sitemap, llms.txt, AI crawlers allowed in robots.txt.

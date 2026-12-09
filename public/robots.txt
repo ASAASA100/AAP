@@ -33,4 +33,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://www.aiascendingpartners.com/sitemap.xml
+Sitemap: https://www.ascendingaipartners.com/sitemap.xml

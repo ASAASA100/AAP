@@ -8,8 +8,8 @@ services:
     staticPublishPath: ./public
     pullRequestPreviewsEnabled: false
     domains:
-      - www.aiascendingpartners.com
-      - aiascendingpartners.com
+      - www.ascendingaipartners.com
+      - ascendingaipartners.com
     headers:
       - path: /*
         name: Strict-Transport-Security

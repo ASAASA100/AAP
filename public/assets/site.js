@@ -1,6 +1,6 @@
-/* AAP site v1.0 — shared behaviour. No analytics, no cookies. */
+/* AAP site v1.3 — shared behaviour. No analytics, no cookies. */
 const AAP_CONFIG={
-  email:'info@aiascendingpartners.com',
+  email:'info@ascendingaipartners.com',
   bookingUrl:'' /* paste a Calendly or Cal.com link here to show the "Book a call" buttons */
 };
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];

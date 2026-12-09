@@ -1,11 +1,11 @@
 # AI Ascending Partners (AAP)
 
-> Dublin-based advisory firm for responsible and trustworthy AI governance, workflow reengineering and the journey to an AI-native operating model. Led by a team with 150+ combined years of experience: a CAIO (Chief AI Officer), Programme Director, AI Governance lead and Strategist. Serves Ireland, the UK and Europe. Contact: info@aiascendingpartners.com
+> Dublin-based advisory firm for responsible and trustworthy AI governance, workflow reengineering and the journey to an AI-native operating model. Led by a team with 150+ combined years of experience: a CAIO (Chief AI Officer), Programme Director, AI Governance lead and Strategist. Serves Ireland, the UK and Europe. Contact: info@ascendingaipartners.com
 
 ## Services
-- [Responsible & Trustworthy AI](https://www.aiascendingpartners.com/responsible-ai.html): AI inventory, risk and control register, policy, evaluation, accountability charter, EU AI Act readiness (with your legal advisers). Frameworks: NIST AI RMF, ISO/IEC 42001, COBIT 2019.
-- [Workflow reengineering](https://www.aiascendingpartners.com/workflow-reengineering.html): redesign one workflow to assist, augment and automate; 90-day proof of value (baseline, design, prove, decide).
-- [Becoming AI-native](https://www.aiascendingpartners.com/ai-native.html): five-stage journey (Explore, Assist, Augment, Automate, AI-native); maturity assessment, operating model, AI literacy.
+- [Responsible & Trustworthy AI](https://www.ascendingaipartners.com/responsible-ai.html): AI inventory, risk and control register, policy, evaluation, accountability charter, EU AI Act readiness (with your legal advisers). Frameworks: NIST AI RMF, ISO/IEC 42001, COBIT 2019.
+- [Workflow reengineering](https://www.ascendingaipartners.com/workflow-reengineering.html): redesign one workflow to assist, augment and automate; 90-day proof of value (baseline, design, prove, decide).
+- [Becoming AI-native](https://www.ascendingaipartners.com/ai-native.html): five-stage journey (Explore, Assist, Augment, Automate, AI-native); maturity assessment, operating model, AI literacy.
 
 ## Key facts
 - Engagements start with a diagnostic conversation, then a 90-day proof of value on one workflow.
@@ -13,4 +13,4 @@
 - AAP does not certify legal compliance; legal classification is confirmed with the client's legal advisers.
 
 ## Contact
-- [Contact and booking](https://www.aiascendingpartners.com/contact.html)
+- [Contact and booking](https://www.ascendingaipartners.com/contact.html)

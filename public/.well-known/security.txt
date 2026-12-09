@@ -1,4 +1,4 @@
-Contact: mailto:info@aiascendingpartners.com
+Contact: mailto:info@ascendingaipartners.com
 Expires: 2027-12-09T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://www.aiascendingpartners.com/.well-known/security.txt
+Canonical: https://www.ascendingaipartners.com/.well-known/security.txt
