@@ -1,7 +1,7 @@
 """AAP website v1.0 page builder. Run: python build.py  -> writes HTML into ./public"""
 from pathlib import Path
 OUT = Path(__file__).parent / "public"
-VER = "v1.4"
+VER = "v1.5"
 DOMAIN = "https://www.ascendingaipartners.com"
 NAV = [("index.html", "Home"), ("responsible-ai.html", "Responsible AI"),
        ("workflow-reengineering.html", "Workflow reengineering"), ("ai-native.html", "Becoming AI-native")]
@@ -10,7 +10,7 @@ def head(title, desc, path, ld=""):
     return f"""<!doctype html>
 <html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="author" content="AI Ascending Partners">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="author" content="Ascending AI Partners">
 <meta name="msvalidate.01" content="D333A122BC602F36B5E716D7D33C9959">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{DOMAIN}/{'' if path=='index.html' else path}">
@@ -20,12 +20,12 @@ def head(title, desc, path, ld=""):
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1.4">{ld}</head><body>
+<link rel="stylesheet" href="/assets/site.css?v=1.5">{ld}</head><body>
 <a class="skip" href="#main">Skip to content</a>"""
 
 
 import json
-ORG = {"@type": ["Organization", "ProfessionalService"], "@id": DOMAIN + "/#org", "name": "AI Ascending Partners", "alternateName": "AAP",
+ORG = {"@type": ["Organization", "ProfessionalService"], "@id": DOMAIN + "/#org", "name": "Ascending AI Partners", "alternateName": "AAP",
   "url": DOMAIN + "/", "logo": DOMAIN + "/assets/aap-mark.webp", "image": DOMAIN + "/assets/og-image.jpg", "email": "info@ascendingaipartners.com",
   "description": "Responsible and trustworthy AI governance, workflow reengineering and AI-native operating model advisory.",
   "address": {"@type": "PostalAddress", "addressLocality": "Dublin", "addressCountry": "IE"},
@@ -37,7 +37,7 @@ def jsonld(path, title, desc, extra):
     url = DOMAIN + "/" + ("" if path == "index.html" else path)
     graph = [ORG, {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc, "inLanguage": "en-IE", "isPartOf": {"@id": DOMAIN + "/#site"}, "about": {"@id": DOMAIN + "/#org"}}]
     if path == "index.html":
-        graph.append({"@type": "WebSite", "@id": DOMAIN + "/#site", "url": DOMAIN + "/", "name": "AI Ascending Partners", "publisher": {"@id": DOMAIN + "/#org"}, "inLanguage": "en-IE"})
+        graph.append({"@type": "WebSite", "@id": DOMAIN + "/#site", "url": DOMAIN + "/", "name": "Ascending AI Partners", "publisher": {"@id": DOMAIN + "/#org"}, "inLanguage": "en-IE"})
     elif path != "404.html":
         graph.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": DOMAIN + "/"}, {"@type": "ListItem", "position": 2, "name": title.split(" · ")[0], "item": url}]})
     graph += extra or []
@@ -49,11 +49,11 @@ def faq(pairs):
 def faq_html(pairs):
     return "".join(f'<details class="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in pairs)
 
-BRAND = '<img src="/assets/aap-mark.webp" alt="" width="40" height="42"><span class="bar" aria-hidden="true"></span><div><b>AAP</b><span>AI Ascending Partners</span></div>'
+BRAND = '<img src="/assets/aap-mark.webp" alt="" width="40" height="42"><span class="bar" aria-hidden="true"></span><div><b>AAP</b><span>Ascending AI Partners</span></div>'
 
 def header(path):
     links = "".join(f'<a href="/{"" if p=="index.html" else p}"{" aria-current=page" if p==path else ""}>{n}</a>' for p, n in NAV)
-    return f"""<header class="site-header"><div class="wrap nav"><a class="brand" href="/" aria-label="AAP, AI Ascending Partners, home">{BRAND}</a>
+    return f"""<header class="site-header"><div class="wrap nav"><a class="brand" href="/" aria-label="AAP, Ascending AI Partners, home">{BRAND}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
 <nav class="menu" id="menu" aria-label="Main">{links}<a class="btn btn-primary" href="/contact.html"{" aria-current=page" if path=="contact.html" else ""}>Book a diagnostic</a></nav></div></header>"""
 
@@ -62,22 +62,22 @@ FOOTER = f"""<footer><div class="wrap"><div class="foot">
 <div><h4>Services</h4><a href="/responsible-ai.html">Responsible &amp; Trustworthy AI</a><a href="/responsible-ai.html#accountable">Accountable AI</a><a href="/workflow-reengineering.html">Workflow reengineering</a><a href="/ai-native.html">Becoming AI-native</a></div>
 <div><h4>Company</h4><a href="/#about">About</a><a href="/#approach">How we work</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></div>
 <div><h4>Contact</h4><a data-email></a><a href="/contact.html">Book a diagnostic</a></div></div>
-<div class="foot-base"><span>© <span data-year>2026</span> AI Ascending Partners (AAP). All rights reserved.</span><span>Site {VER} · No analytics, no tracking cookies.</span></div></div></footer>"""
+<div class="foot-base"><span>© <span data-year>2026</span> Ascending AI Partners (AAP). All rights reserved.</span><span>Site {VER} · No analytics, no tracking cookies.</span></div></div></footer>"""
 
 DIALOG = """<dialog id="offer-dialog" aria-labelledby="offer-title"><div class="dialog-top"><div><div class="eyebrow">AAP · Practical starter</div><h2 id="offer-title"></h2></div><button id="offer-close" class="dialog-close" type="button" aria-label="Close">✕</button></div><div id="offer-body"></div></dialog>"""
 
 def page(path, title, desc, body, starters=False, ld=None):
     html = head(title, desc, path, jsonld(path, title, desc, ld)) + header(path) + f'<main id="main">{body}</main>' + FOOTER
     if starters: html += DIALOG
-    html += '<script src="/assets/site.js?v=1.4" defer></script>'
-    if starters: html += '<script src="/assets/starters.js?v=1.4" defer></script>'
+    html += '<script src="/assets/site.js?v=1.5" defer></script>'
+    if starters: html += '<script src="/assets/starters.js?v=1.5" defer></script>'
     html += "</body></html>\n"
     (OUT / path).write_text(html, encoding="utf-8")
 
 CTA = """<section class="tight"><div class="wrap"><div class="cta reveal"><div><div class="eyebrow" style="color:var(--cyan)">Start with one conversation</div><h2 style="color:#fff">Which AI decision or workflow needs a safer, faster path?</h2><p>A 45-minute diagnostic conversation: your priorities, your current AI use, and the one workflow where governance and redesign would pay back first. No obligation.</p></div>
 <div class="actions" style="margin:0"><a class="btn btn-cyan" href="/contact.html">Book a diagnostic</a><a class="btn btn-ghost" style="color:#fff;border-color:#5a68a8" data-booking hidden>Book a call directly</a><a class="btn btn-ghost" style="color:#fff;border-color:#5a68a8" data-email>Email us</a></div></div></div></section>"""
 
-HOME_FAQ = [("What does AI Ascending Partners do?", "AI Ascending Partners (AAP) is a Dublin-based advisory firm that helps organisations adopt AI responsibly. We design AI governance and accountability, redesign workflows so AI improves measurable outcomes, and guide organisations on the journey to an AI-native operating model."),
+HOME_FAQ = [("What does Ascending AI Partners do?", "Ascending AI Partners (AAP) is a Dublin-based advisory firm that helps organisations adopt AI responsibly. We design AI governance and accountability, redesign workflows so AI improves measurable outcomes, and guide organisations on the journey to an AI-native operating model."),
  ("Who is AAP for?", "Leadership teams and business-unit heads in regulated and complex organisations, including financial services, insurance, telecommunications and retail, who need AI to deliver value they can defend to a board or regulator."),
  ("What is responsible and trustworthy AI governance?", "It is the set of owners, policies, controls, evaluations and monitoring that make AI use visible and accountable. AAP builds it on recognised frameworks such as the NIST AI Risk Management Framework, ISO/IEC 42001 and COBIT 2019."),
  ("What does becoming AI-native mean?", "An AI-native organisation designs its workflows, roles, data and governance around what AI can do, and improves them continuously. AAP describes the path in five stages: Explore, Assist, Augment, Automate and AI-native."),
@@ -137,7 +137,7 @@ home = """
 <div class="case reveal"><span class="tag">Telecommunications</span><h3>Digital transformation across operations and customer journeys</h3><dl><dt>Focus</dt><dd>Workflow redesign, programme leadership and change adoption across multiple business units.</dd><dt>Outcome themes</dt><dd>Reduced handoffs, better visibility of delivery and benefits tracked against baseline.</dd></dl><p class="pending">Quantified outcomes will be published once validated with the client.</p></div></div></div></section>
 
 <section id="about"><div class="wrap founder"><div class="reveal"><div class="eyebrow">About AAP</div><h2>Led by practitioners who have run the programmes, not just advised on them.</h2>
-<p class="lead">AI Ascending Partners is led by a team with <b>150+ combined years of experience</b>: a CAIO (Chief AI Officer), Programme Director, AI Governance lead and Strategist, with experience across Insurance, Banking, Capital Markets, Retail, Telecommunications &amp; Media and Intelligent Enterprise Transformation.</p>
+<p class="lead">Ascending AI Partners is led by a team with <b>150+ combined years of experience</b>: a CAIO (Chief AI Officer), Programme Director, AI Governance lead and Strategist, with experience across Insurance, Banking, Capital Markets, Retail, Telecommunications &amp; Media and Intelligent Enterprise Transformation.</p>
 <div class="chips" aria-label="Selected team credentials"><span>ISACA CGEIT</span><span>PMI CPMAI+</span><span>TOGAF 9.2</span><span>CXO Transform AI Governance &amp; Ethics Leader</span><span>AI ROI Black Belt</span><span>PRINCE2 Practitioner</span><span>ITIL 4</span><span>Lean Six Sigma Green Belt</span></div></div>
 <div class="reveal"><div class="principle"><b>Measure it or it did not happen.</b><p>Every engagement starts with a baseline and ends with evidence.</p></div><div class="principle"><b>Shorten the path to value.</b><p>One workflow, ninety days, a decision. Then scale what works.</p></div><div class="principle"><b>Build governance in, don't bolt it on.</b><p>Controls designed into the workflow speed delivery up rather than slowing it down.</p></div></div></div></section>
 <section class="white"><div class="wrap"><div class="eyebrow">In brief</div><h2 style="margin-bottom:28px">Questions about AAP</h2>""" + faq_html(HOME_FAQ) + """</div></section>
@@ -261,9 +261,9 @@ contact = """
 """
 
 privacy = """
-<section class="page-hero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / Privacy</div><h1>Privacy notice</h1><p class="lead">How AI Ascending Partners handles information on this website. Last updated 9 December 2026.</p></div></section>
+<section class="page-hero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / Privacy</div><h1>Privacy notice</h1><p class="lead">How Ascending AI Partners handles information on this website. Last updated 9 December 2026.</p></div></section>
 <section><div class="wrap" style="max-width:820px">
-<h3>Who we are</h3><p>AI Ascending Partners ("AAP"), Dublin, Ireland. Contact: <a data-email></a>.</p>
+<h3>Who we are</h3><p>Ascending AI Partners ("AAP"), Dublin, Ireland. Contact: <a data-email></a>.</p>
 <h3>What we collect</h3><p>Only what you choose to send through the contact form or by email: your name, work email, organisation, role and message. The website uses no analytics, advertising or tracking cookies.</p>
 <h3>Why we use it</h3><p>To respond to your enquiry and, if you wish, to arrange and follow up a conversation. The lawful basis is our legitimate interest in responding to enquiries and, where relevant, steps taken at your request before entering into a contract.</p>
 <h3>Who processes it</h3><p>Contact-form submissions are relayed to our inbox by a form-delivery service (FormSubmit). Our website is hosted by Render and fonts are served by Google Fonts. These providers process limited technical data, such as IP addresses, to deliver their services.</p>
@@ -274,20 +274,20 @@ privacy = """
 
 notfound = """<section class="page-hero"><div class="wrap"><h1>Page not found</h1><p class="lead">The page you were looking for has moved or doesn't exist.</p><div class="actions"><a class="btn btn-cyan" href="/">Go to the home page</a></div></div></section>"""
 
-D = "Responsible and trustworthy AI governance, workflow reengineering and the journey to becoming AI-native. AI Ascending Partners, Dublin."
-page("index.html", "AI Ascending Partners · Trustworthy AI, built into the work", D, home, ld=[faq(HOME_FAQ)])
-page("responsible-ai.html", "Responsible & Trustworthy AI governance · AAP", "AI inventory, risk and controls, accountability charters and EU AI Act readiness, designed to speed adoption up. AI Ascending Partners.", rai, starters=True, ld=[service("Responsible & Trustworthy AI governance", "AI inventory, risk and control design, accountability charters and EU AI Act readiness.", "responsible-ai.html"), faq(RAI_FAQ)])
-page("workflow-reengineering.html", "Workflow reengineering with AI · AAP", "Redesign important workflows to assist, augment and automate, proven in a 90-day proof of value. AI Ascending Partners.", wf, ld=[service("Workflow reengineering with AI", "Redesign workflows to assist, augment and automate, proven in a 90-day proof of value.", "workflow-reengineering.html")])
-page("ai-native.html", "Becoming AI-native · AAP", "The five-stage journey from AI pilots to an AI-native operating model: maturity assessment, roadmap and AI literacy. AI Ascending Partners.", an, starters=True, ld=[service("AI-native transformation", "AI-native maturity assessment, operating model, roadmap and AI literacy.", "ai-native.html")])
-page("contact.html", "Contact · Book a diagnostic · AAP", "Book a diagnostic conversation with AI Ascending Partners about responsible AI, workflow reengineering or becoming AI-native.", contact)
-page("privacy.html", "Privacy notice · AAP", "How AI Ascending Partners handles information on this website.", privacy)
+D = "Responsible and trustworthy AI governance, workflow reengineering and the journey to becoming AI-native. Ascending AI Partners, Dublin."
+page("index.html", "Ascending AI Partners · Trustworthy AI, built into the work", D, home, ld=[faq(HOME_FAQ)])
+page("responsible-ai.html", "Responsible & Trustworthy AI governance · AAP", "AI inventory, risk and controls, accountability charters and EU AI Act readiness, designed to speed adoption up. Ascending AI Partners.", rai, starters=True, ld=[service("Responsible & Trustworthy AI governance", "AI inventory, risk and control design, accountability charters and EU AI Act readiness.", "responsible-ai.html"), faq(RAI_FAQ)])
+page("workflow-reengineering.html", "Workflow reengineering with AI · AAP", "Redesign important workflows to assist, augment and automate, proven in a 90-day proof of value. Ascending AI Partners.", wf, ld=[service("Workflow reengineering with AI", "Redesign workflows to assist, augment and automate, proven in a 90-day proof of value.", "workflow-reengineering.html")])
+page("ai-native.html", "Becoming AI-native · AAP", "The five-stage journey from AI pilots to an AI-native operating model: maturity assessment, roadmap and AI literacy. Ascending AI Partners.", an, starters=True, ld=[service("AI-native transformation", "AI-native maturity assessment, operating model, roadmap and AI literacy.", "ai-native.html")])
+page("contact.html", "Contact · Book a diagnostic · AAP", "Book a diagnostic conversation with Ascending AI Partners about responsible AI, workflow reengineering or becoming AI-native.", contact)
+page("privacy.html", "Privacy notice · AAP", "How Ascending AI Partners handles information on this website.", privacy)
 page("404.html", "Page not found · AAP", D, notfound)
 
 urls = ["", "llms.txt", "responsible-ai.html", "workflow-reengineering.html", "ai-native.html", "contact.html", "privacy.html"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{DOMAIN}/{u}</loc><lastmod>2026-12-09</lastmod></url>" for u in urls if not u.endswith(".txt")) + "</urlset>\n")
 bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
 (OUT / "robots.txt").write_text("# AAP: public marketing site. Search and AI answer engines are welcome.\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: {DOMAIN}/sitemap.xml\n")
-(OUT / "llms.txt").write_text(f"""# AI Ascending Partners (AAP)
+(OUT / "llms.txt").write_text(f"""# Ascending AI Partners (AAP)
 
 > Dublin-based advisory firm for responsible and trustworthy AI governance, workflow reengineering and the journey to an AI-native operating model. Led by a team with 150+ combined years of experience: a CAIO (Chief AI Officer), Programme Director, AI Governance lead and Strategist. Serves Ireland, the UK and Europe. Contact: info@ascendingaipartners.com
 

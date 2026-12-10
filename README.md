@@ -1,6 +1,6 @@
-# AAP — ascendingaipartners.com (v1.3)
+# AAP — ascendingaipartners.com (v1.5)
 
-Static marketing site for AI Ascending Partners: Responsible & Trustworthy AI, workflow reengineering, becoming AI-native.
+Static marketing site for Ascending AI Partners: Responsible & Trustworthy AI, workflow reengineering, becoming AI-native.
 
 - `build.py` — generates every HTML page, `sitemap.xml`, `robots.txt`, `llms.txt` and `/.well-known/security.txt` into `public/`
 - `public/assets/` — CSS and JS (no framework, no analytics, no cookies)
