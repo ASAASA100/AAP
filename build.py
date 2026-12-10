@@ -1,7 +1,7 @@
 """AAP website v1.0 page builder. Run: python build.py  -> writes HTML into ./public"""
 from pathlib import Path
 OUT = Path(__file__).parent / "public"
-VER = "v1.3"
+VER = "v1.4"
 DOMAIN = "https://www.ascendingaipartners.com"
 NAV = [("index.html", "Home"), ("responsible-ai.html", "Responsible AI"),
        ("workflow-reengineering.html", "Workflow reengineering"), ("ai-native.html", "Becoming AI-native")]
@@ -11,6 +11,7 @@ def head(title, desc, path, ld=""):
 <html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="author" content="AI Ascending Partners">
+<meta name="msvalidate.01" content="D333A122BC602F36B5E716D7D33C9959">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{DOMAIN}/{'' if path=='index.html' else path}">
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
@@ -19,7 +20,7 @@ def head(title, desc, path, ld=""):
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1.3">{ld}</head><body>
+<link rel="stylesheet" href="/assets/site.css?v=1.4">{ld}</head><body>
 <a class="skip" href="#main">Skip to content</a>"""
 
 
@@ -68,8 +69,8 @@ DIALOG = """<dialog id="offer-dialog" aria-labelledby="offer-title"><div class="
 def page(path, title, desc, body, starters=False, ld=None):
     html = head(title, desc, path, jsonld(path, title, desc, ld)) + header(path) + f'<main id="main">{body}</main>' + FOOTER
     if starters: html += DIALOG
-    html += '<script src="/assets/site.js?v=1.3" defer></script>'
-    if starters: html += '<script src="/assets/starters.js?v=1.3" defer></script>'
+    html += '<script src="/assets/site.js?v=1.4" defer></script>'
+    if starters: html += '<script src="/assets/starters.js?v=1.4" defer></script>'
     html += "</body></html>\n"
     (OUT / path).write_text(html, encoding="utf-8")
 
@@ -303,6 +304,8 @@ bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBo
 ## Contact
 - [Contact and booking]({DOMAIN}/contact.html)
 """)
+INDEXNOW_KEY = "f38b1f08344bdda4fc42ebdeb535a288"
+(OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY)
 (OUT / ".well-known").mkdir(exist_ok=True)
 (OUT / ".well-known" / "security.txt").write_text("Contact: mailto:info@ascendingaipartners.com\nExpires: 2027-12-09T00:00:00.000Z\nPreferred-Languages: en\nCanonical: " + DOMAIN + "/.well-known/security.txt\n")
 print("built", len(list(OUT.glob('*.html'))), "pages")
