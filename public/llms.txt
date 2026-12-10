@@ -10,6 +10,9 @@
 ## Entry offer
 - [AI Exposure Scan](https://www.ascendingaipartners.com/#scan): two weeks, one business unit, fixed fee of EUR 5,000 excluding VAT. Delivers an AI inventory, risk register, board scorecard and a shortlist of up to three workflows to redesign.
 
+## How AAP runs
+- [How we govern our own AI](https://www.ascendingaipartners.com/our-ai.html): AAP operates on its own governed multi-agent AI operating system (model routing, structured memory, run-time secrets, quality gates).
+
 ## Key facts
 - Engagements start with a free 45-minute diagnostic conversation, then the AI Exposure Scan, then a 90-day proof of value on one workflow.
 - Principles: measure it or it did not happen; shorten the path to value; build governance in, do not bolt it on.
