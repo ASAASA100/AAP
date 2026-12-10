@@ -1,7 +1,7 @@
 """AAP website v1.0 page builder. Run: python build.py  -> writes HTML into ./public"""
 from pathlib import Path
 OUT = Path(__file__).parent / "public"
-VER = "v1.6"
+VER = "v1.7"
 DOMAIN = "https://www.ascendingaipartners.com"
 NAV = [("index.html", "Home"), ("responsible-ai.html", "Responsible AI"),
        ("workflow-reengineering.html", "Workflow reengineering"), ("ai-native.html", "Becoming AI-native")]
@@ -9,7 +9,7 @@ NAV = [("index.html", "Home"), ("responsible-ai.html", "Responsible AI"),
 def head(title, desc, path, ld=""):
     return f"""<!doctype html>
 <html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://enkwzrurcvqhzsplvvnt.supabase.co; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="author" content="Ascending AI Partners">
 <meta name="msvalidate.01" content="D333A122BC602F36B5E716D7D33C9959">
 <title>{title}</title><meta name="description" content="{desc}">
@@ -20,7 +20,7 @@ def head(title, desc, path, ld=""):
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1.6">{ld}</head><body>
+<link rel="stylesheet" href="/assets/site.css?v=1.7">{ld}</head><body>
 <a class="skip" href="#main">Skip to content</a>"""
 
 
@@ -70,8 +70,8 @@ DIALOG = """<dialog id="offer-dialog" aria-labelledby="offer-title"><div class="
 def page(path, title, desc, body, starters=False, ld=None):
     html = head(title, desc, path, jsonld(path, title, desc, ld)) + header(path) + f'<main id="main">{body}</main>' + FOOTER
     if starters: html += DIALOG
-    html += '<script src="/assets/site.js?v=1.6" defer></script>'
-    if starters: html += '<script src="/assets/starters.js?v=1.6" defer></script>'
+    html += '<script src="/assets/site.js?v=1.7" defer></script>'
+    if starters: html += '<script src="/assets/starters.js?v=1.7" defer></script>'
     html += "</body></html>\n"
     (OUT / path).write_text(html, encoding="utf-8")
 
@@ -242,7 +242,7 @@ contact = """
 <h1>Let's find your starting point.</h1><p class="lead">Tell us about the AI decision, risk or workflow on your mind. We'll reply within two working days to arrange a diagnostic conversation.</p></div></section>
 <section id="form"><div class="wrap contact-grid"><div>
 <div class="contact-way"><div class="icon">✉</div><div><b>Email</b><br><a data-email></a></div></div>
-<div class="contact-way" ><div class="icon">☎</div><div><b>Book a call</b><br><a data-booking hidden>Choose a time that suits you</a><span class="legal">Online booking is coming soon. Use the form or email in the meantime.</span></div></div>
+<div class="contact-way" ><div class="icon">☎</div><div><b>Book a call</b><br><a data-booking hidden>Choose a time that suits you</a><span class="legal" style="display:block">A 45-minute diagnostic conversation, by video.</span></div></div>
 <div class="contact-way"><div class="icon">⌖</div><div><b>Location</b><br>Dublin, Ireland. Working across Ireland, the UK and Europe.</div></div>
 <h3 style="margin-top:36px">What happens next</h3><ol style="color:var(--muted);padding-left:20px"><li>We review your note and reply within two working days.</li><li>A 45-minute diagnostic conversation.</li><li>A short written summary of options and a suggested first step.</li></ol></div>
 <form class="form" id="contact-form" method="POST" action="#">
@@ -262,12 +262,12 @@ contact = """
 """
 
 privacy = """
-<section class="page-hero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / Privacy</div><h1>Privacy notice</h1><p class="lead">How Ascending AI Partners handles information on this website. Last updated 9 December 2026.</p></div></section>
+<section class="page-hero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / Privacy</div><h1>Privacy notice</h1><p class="lead">How Ascending AI Partners handles information on this website. Last updated 10 December 2026.</p></div></section>
 <section><div class="wrap" style="max-width:820px">
 <h3>Who we are</h3><p>Ascending AI Partners ("AAP"), Dublin, Ireland. Contact: <a data-email></a>.</p>
 <h3>What we collect</h3><p>Only what you choose to send through the contact form or by email: your name, work email, organisation, role and message. The website uses no analytics, advertising or tracking cookies.</p>
 <h3>Why we use it</h3><p>To respond to your enquiry and, if you wish, to arrange and follow up a conversation. The lawful basis is our legitimate interest in responding to enquiries and, where relevant, steps taken at your request before entering into a contract.</p>
-<h3>Who processes it</h3><p>Contact-form submissions are relayed to our inbox by a form-delivery service (FormSubmit). Our website is hosted by Render and fonts are served by Google Fonts. These providers process limited technical data, such as IP addresses, to deliver their services.</p>
+<h3>Who processes it</h3><p>Contact-form submissions are stored in our enquiry database (Supabase, hosted in the EU, Frankfurt) and relayed to our inbox by a form-delivery service (FormSubmit). Meeting bookings are handled by Cal.com. Our website is hosted by Render and fonts are served by Google Fonts. These providers process limited technical data, such as IP addresses, to deliver their services.</p>
 <h3>Starter tools</h3><p>The programme starter, accountability charter and introduction module run entirely in your browser. Nothing you type into them is sent to us or stored on a server.</p>
 <h3>Retention</h3><p>We keep enquiry correspondence for up to 24 months unless it becomes part of an engagement, or you ask us to delete it sooner.</p>
 <h3>Your rights</h3><p>Under the GDPR you can ask to access, correct or delete your data, object to or restrict its use, and lodge a complaint with the Data Protection Commission (dataprotection.ie). Email us to exercise these rights.</p>

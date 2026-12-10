@@ -1,7 +1,9 @@
-/* AAP site v1.3 — shared behaviour. No analytics, no cookies. */
+/* AAP site v1.7 — shared behaviour. No analytics, no cookies. */
 const AAP_CONFIG={
   email:'info@ascendingaipartners.com',
-  bookingUrl:'' /* paste a Calendly or Cal.com link here to show the "Book a call" buttons */
+  bookingUrl:'/book', /* redirects to Cal.com (render.yaml) */
+  crmUrl:'https://enkwzrurcvqhzsplvvnt.supabase.co/rest/v1/aap_enquiries',
+  crmKey:'sb_publishable_9ghwyNPw5C9Mc3q7fUQoaQ_37mBbbpa' /* public, insert-only via RLS */
 };
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // mobile menu
@@ -47,10 +49,19 @@ const cf=['people','hours','reduction','review'];if($('#people')){const nf=new I
  const calc=()=>{const els=cf.map(id=>document.getElementById(id));if(els.some(x=>x.value===''||!x.checkValidity())){$('#capacity').textContent='—';$('#formula').textContent='Enter valid values within the allowed ranges.';return}const [p,h,r,v]=els.map(x=>+x.value);$('#capacity').textContent=nf.format(p*h*r/100-v);$('#formula').textContent=`${nf.format(p*h)} baseline hours × ${nf.format(r)}% reduction − ${nf.format(v)} added review hours.`};
  cf.forEach(id=>document.getElementById(id).addEventListener('input',calc));calc()}
 
-// contact form
+// contact form: save to CRM (Supabase, insert-only), then deliver by email (FormSubmit)
 const f=$('#contact-form');if(f){f.action='https://formsubmit.co/'+AAP_CONFIG.email;
  if(location.search.includes('sent=1'))$('#sent').hidden=false;
  const next=f.querySelector('[name=_next]');if(next)next.value=location.origin+location.pathname+'?sent=1#form';
- f.addEventListener('submit',()=>{const pr=[...f.querySelectorAll('[name=interest]:checked')].map(i=>i.value);f.querySelector('[name=Interests]').value=pr.join(', ')||'Not specified'})}
+ let sending=false;
+ f.addEventListener('submit',async ev=>{if(sending)return;ev.preventDefault();
+  const pr=[...f.querySelectorAll('[name=interest]:checked')].map(i=>i.value);f.querySelector('[name=Interests]').value=pr.join(', ')||'Not specified';
+  if(f.querySelector('[name=_honey]').value){return}
+  const v=n=>(f.querySelector('[name='+n+']')||{}).value?.trim()||null;
+  const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
+  try{const c=new AbortController();setTimeout(()=>c.abort(),4000);
+   await fetch(AAP_CONFIG.crmUrl,{method:'POST',signal:c.signal,keepalive:true,headers:{'apikey':AAP_CONFIG.crmKey,'Content-Type':'application/json','Prefer':'return=minimal'},
+    body:JSON.stringify({name:v('name'),email:v('email'),organisation:v('organisation'),role:v('role'),interests:pr.join(', ')||null,message:v('message')})})}catch(e){/* email delivery still proceeds */}
+  sending=true;f.submit()})}
 $$('[data-email]').forEach(a=>{a.href='mailto:'+AAP_CONFIG.email;if(!a.textContent.trim())a.textContent=AAP_CONFIG.email});
 })();
