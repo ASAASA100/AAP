@@ -1,4 +1,4 @@
-/* AAP site v1.10 — shared behaviour. No cookies. Anonymous usage counts only (AAP-WEB-R08). */
+/* AAP site v1.11 — shared behaviour. No cookies. Anonymous usage counts only (AAP-WEB-R08). */
 const AAP_CONFIG={
   email:'info@ascendingaipartners.com',
   bookingUrl:'/book', /* redirects to Cal.com (render.yaml) */

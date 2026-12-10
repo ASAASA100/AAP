@@ -1,7 +1,7 @@
 """AAP website v1.0 page builder. Run: python build.py  -> writes HTML into ./public"""
 from pathlib import Path
 OUT = Path(__file__).parent / "public"
-VER = "v1.10"
+VER = "v1.11"
 DOMAIN = "https://www.ascendingaipartners.com"
 NAV = [("index.html", "Home"), ("responsible-ai.html", "Responsible AI"),
        ("workflow-reengineering.html", "Workflow reengineering"), ("ai-native.html", "Becoming AI-native")]
@@ -20,7 +20,7 @@ def head(title, desc, path, ld=""):
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1.10">{ld}</head><body>
+<link rel="stylesheet" href="/assets/site.css?v=1.11">{ld}</head><body>
 <a class="skip" href="#main">Skip to content</a>"""
 
 
@@ -70,8 +70,8 @@ DIALOG = """<dialog id="offer-dialog" aria-labelledby="offer-title"><div class="
 def page(path, title, desc, body, starters=False, ld=None):
     html = head(title, desc, path, jsonld(path, title, desc, ld)) + header(path) + f'<main id="main">{body}</main>' + FOOTER
     if starters: html += DIALOG
-    html += '<script src="/assets/site.js?v=1.10" defer></script>'
-    if starters: html += '<script src="/assets/starters.js?v=1.10" defer></script>'
+    html += '<script src="/assets/site.js?v=1.11" defer></script>'
+    if starters: html += '<script src="/assets/starters.js?v=1.11" defer></script>'
     html += "</body></html>\n"
     (OUT / path).write_text(html, encoding="utf-8")
 
@@ -149,7 +149,7 @@ home = """
 
 <section class="soft"><div class="wrap"><div class="intro reveal"><div><div class="eyebrow">Selected engagements</div><h2>Delivered in regulated, complex environments.</h2></div><p>Anonymised to respect client confidentiality. Detailed references are available on request.</p></div>
 <div class="grid-3">
-<div class="case reveal"><span class="tag">Asset management</span><h3>Enterprise AI rollout across six business functions</h3><dl><dt>Focus</dt><dd>Senior member of the firm's Enterprise AI Working Group, leading the rollout of Legora AI as the primary platform, supported by Microsoft Copilot, across operations, client reporting, audit, risk, compliance and legal.</dd><dt>What changed</dt><dd>AI use cases agreed with each head of function, then implemented with the impact managed and tracked, delivering €0.5m in savings across all teams, alongside productivity gains. The work also introduced new ways of thinking about end-to-end processes across business units, improving speed to market.</dd></dl></div>
+<div class="case reveal"><span class="tag">Asset management</span><h3>Enterprise AI rollout across six business functions</h3><dl><dt>Focus</dt><dd>Senior member of the firm's Enterprise AI Working Group, leading the rollout of Legora AI as the primary platform, supported by Microsoft Copilot, across operations, client reporting, audit, risk, compliance and legal.</dd><dt>What changed</dt><dd>AI use cases agreed with each head of function, then implemented and managed, with €0.5m in initial savings identified and tracked across all teams, alongside productivity gains. The work also introduced new ways of thinking about end-to-end processes across business units, improving speed to market.</dd></dl></div>
 <div class="case reveal"><span class="tag">Financial services · Pillar bank</span><h3>Governance and delivery for a regulated transformation</h3><dl><dt>Focus</dt><dd>Programme governance, decision ownership and delivery assurance in a heavily regulated environment.</dd><dt>What changed</dt><dd>Clearer accountability, faster decision cycles and stronger evidence for oversight.</dd></dl></div>
 <div class="case reveal"><span class="tag">Telecommunications</span><h3>Digital transformation across operations and customer journeys</h3><dl><dt>Focus</dt><dd>Workflow redesign, programme leadership and change adoption across multiple business units.</dd><dt>What changed</dt><dd>Reduced handoffs, better visibility of delivery and benefits tracked against baseline.</dd></dl></div></div></div></section>
 
