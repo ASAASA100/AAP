@@ -1,7 +1,7 @@
 """AAP website v1.0 page builder. Run: python build.py  -> writes HTML into ./public"""
 from pathlib import Path
 OUT = Path(__file__).parent / "public"
-VER = "v1.5"
+VER = "v1.6"
 DOMAIN = "https://www.ascendingaipartners.com"
 NAV = [("index.html", "Home"), ("responsible-ai.html", "Responsible AI"),
        ("workflow-reengineering.html", "Workflow reengineering"), ("ai-native.html", "Becoming AI-native")]
@@ -20,7 +20,7 @@ def head(title, desc, path, ld=""):
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1.5">{ld}</head><body>
+<link rel="stylesheet" href="/assets/site.css?v=1.6">{ld}</head><body>
 <a class="skip" href="#main">Skip to content</a>"""
 
 
@@ -32,6 +32,7 @@ ORG = {"@type": ["Organization", "ProfessionalService"], "@id": DOMAIN + "/#org"
   "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "Country", "name": "United Kingdom"}, {"@type": "Place", "name": "Europe"}],
   "knowsAbout": ["Responsible AI", "AI governance", "Trustworthy AI", "EU AI Act readiness", "NIST AI RMF", "ISO/IEC 42001", "Workflow reengineering", "AI-native operating models", "AI literacy", "Programme governance"],
   "slogan": "Trustworthy AI, built into the work.",
+  "sameAs": ["https://www.linkedin.com/company/145444865/"],
   "hasCredential": ["ISACA CGEIT", "PMI CPMAI+", "TOGAF 9.2", "PRINCE2 Practitioner", "ITIL 4 Foundation", "Lean Six Sigma Green Belt"]}
 def jsonld(path, title, desc, extra):
     url = DOMAIN + "/" + ("" if path == "index.html" else path)
@@ -61,7 +62,7 @@ FOOTER = f"""<footer><div class="wrap"><div class="foot">
 <div><a class="brand" href="/">{BRAND}</a><p style="margin-top:18px;max-width:340px">Responsible AI governance and workflow reengineering for organisations becoming AI-native. Based in Dublin, working across Ireland, the UK and Europe.</p></div>
 <div><h4>Services</h4><a href="/responsible-ai.html">Responsible &amp; Trustworthy AI</a><a href="/responsible-ai.html#accountable">Accountable AI</a><a href="/workflow-reengineering.html">Workflow reengineering</a><a href="/ai-native.html">Becoming AI-native</a></div>
 <div><h4>Company</h4><a href="/#about">About</a><a href="/#approach">How we work</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></div>
-<div><h4>Contact</h4><a data-email></a><a href="/contact.html">Book a diagnostic</a></div></div>
+<div><h4>Contact</h4><a data-email></a><a href="https://www.linkedin.com/company/145444865/" target="_blank" rel="noopener">LinkedIn</a><a href="/contact.html">Book a diagnostic</a></div></div>
 <div class="foot-base"><span>© <span data-year>2026</span> Ascending AI Partners (AAP). All rights reserved.</span><span>Site {VER} · No analytics, no tracking cookies.</span></div></div></footer>"""
 
 DIALOG = """<dialog id="offer-dialog" aria-labelledby="offer-title"><div class="dialog-top"><div><div class="eyebrow">AAP · Practical starter</div><h2 id="offer-title"></h2></div><button id="offer-close" class="dialog-close" type="button" aria-label="Close">✕</button></div><div id="offer-body"></div></dialog>"""
@@ -69,8 +70,8 @@ DIALOG = """<dialog id="offer-dialog" aria-labelledby="offer-title"><div class="
 def page(path, title, desc, body, starters=False, ld=None):
     html = head(title, desc, path, jsonld(path, title, desc, ld)) + header(path) + f'<main id="main">{body}</main>' + FOOTER
     if starters: html += DIALOG
-    html += '<script src="/assets/site.js?v=1.5" defer></script>'
-    if starters: html += '<script src="/assets/starters.js?v=1.5" defer></script>'
+    html += '<script src="/assets/site.js?v=1.6" defer></script>'
+    if starters: html += '<script src="/assets/starters.js?v=1.6" defer></script>'
     html += "</body></html>\n"
     (OUT / path).write_text(html, encoding="utf-8")
 
@@ -303,6 +304,7 @@ bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBo
 
 ## Contact
 - [Contact and booking]({DOMAIN}/contact.html)
+- [LinkedIn](https://www.linkedin.com/company/145444865/)
 """)
 INDEXNOW_KEY = "f38b1f08344bdda4fc42ebdeb535a288"
 (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY)
