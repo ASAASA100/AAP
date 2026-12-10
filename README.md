@@ -1,4 +1,4 @@
-# AAP — ascendingaipartners.com (v1.8)
+# AAP — ascendingaipartners.com (v1.9)
 
 Static marketing site for Ascending AI Partners: Responsible & Trustworthy AI, workflow reengineering, becoming AI-native.
 

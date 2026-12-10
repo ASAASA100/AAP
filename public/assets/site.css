@@ -159,3 +159,8 @@ footer{background:var(--navy);color:#b7bfe0;padding:64px 0 32px;font-size:14px}
 @media print{.site-header,footer,.actions,.menu-toggle{display:none}.reveal{opacity:1;transform:none}section{padding:28px 0}}
 
 [hidden]{display:none!important}
+/* AI Exposure Scan (v1.9) */
+.scan{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.scan>div{padding:36px}.scan-price{background:var(--navy);color:#fff;height:100%}.scan-price strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:64px;line-height:1;margin:14px 0 10px}.scan-price p{color:#c9d0ee;font-size:14.5px;margin-bottom:22px}
+.scan ul{padding-left:20px;color:var(--muted)}.scan li{margin:8px 0}
+@media(max-width:980px){.scan{grid-template-columns:1fr;gap:0}}
