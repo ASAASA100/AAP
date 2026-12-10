@@ -48,6 +48,7 @@ section{padding:96px 0}.tight{padding:64px 0}
 .hero{background:radial-gradient(ellipse at 80% 10%,#1d2a8a 0,transparent 55%),radial-gradient(ellipse at 10% 90%,#0a5a7d55 0,transparent 50%),var(--navy);color:#fff;padding:96px 0 104px;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(34px,4.2vw,56px)}
 .hero .lead{color:#c9d0ee;font-size:20px}
 .hero-sub{margin-top:22px;font-size:13px;color:#9aa4cf;letter-spacing:.04em}
 .panel{background:linear-gradient(160deg,#141c5e,#0d1446);border:1px solid #2f3a8f;border-radius:16px;padding:28px;box-shadow:0 30px 80px #00000055}

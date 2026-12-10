@@ -1,8 +1,9 @@
-/* AAP site v1.7 — shared behaviour. No analytics, no cookies. */
+/* AAP site v1.8 — shared behaviour. No cookies. Anonymous usage counts only (AAP-WEB-R08). */
 const AAP_CONFIG={
   email:'info@ascendingaipartners.com',
   bookingUrl:'/book', /* redirects to Cal.com (render.yaml) */
   crmUrl:'https://enkwzrurcvqhzsplvvnt.supabase.co/rest/v1/aap_enquiries',
+  eventsUrl:'https://enkwzrurcvqhzsplvvnt.supabase.co/rest/v1/aap_site_events', /* insert-only counts; no identifiers */
   crmKey:'sb_publishable_9ghwyNPw5C9Mc3q7fUQoaQ_37mBbbpa' /* public, insert-only via RLS */
 };
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -14,6 +15,21 @@ $$('[data-booking]').forEach(a=>{if(AAP_CONFIG.bookingUrl){a.href=AAP_CONFIG.boo
 $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
 // reveal on scroll
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(e=>io.observe(e))}else $$('.reveal').forEach(e=>e.classList.add('in'));
+// AAP-WEB-R08 usage counts: no cookie, no storage, no visitor id. Honours Do Not Track and Global Privacy Control.
+const clean=(s,n,re)=>{s=String(s||'').replace(re,'').trim().slice(0,n);return s||null};
+const optedOut=navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||navigator.webdriver===true;
+const qs=new URLSearchParams(location.search);
+let refHost=null;try{const h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)refHost=clean(h,100,/[^A-Za-z0-9.-]/g)}catch(e){}
+const track=(event,label)=>{if(optedOut||!AAP_CONFIG.eventsUrl)return;
+ try{fetch(AAP_CONFIG.eventsUrl,{method:'POST',keepalive:true,credentials:'omit',headers:{'apikey':AAP_CONFIG.crmKey,'Content-Type':'application/json','Prefer':'return=minimal'},
+  body:JSON.stringify({event,path:clean(location.pathname,120,/[^A-Za-z0-9._\/-]/g)||'/',label:clean(label,60,/[^A-Za-z0-9 ._\/-]/g),ref_host:refHost,
+   utm_source:clean(qs.get('utm_source'),60,/[^A-Za-z0-9 ._-]/g),utm_medium:clean(qs.get('utm_medium'),60,/[^A-Za-z0-9 ._-]/g),utm_campaign:clean(qs.get('utm_campaign'),80,/[^A-Za-z0-9 ._-]/g)})}).catch(()=>{})}catch(e){}};
+track('page_view');
+document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;
+ if(a.matches('[data-booking]'))track('booking_click',a.textContent);
+ else if(a.matches('[data-email]'))track('email_click');
+ else if(a.matches('[data-offer]'))track('tool_open',a.dataset.offer);
+ else if(a.matches('a[href="/contact.html"]'))track('cta_click',a.textContent)},true);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // AI-native journey
@@ -41,7 +57,7 @@ const outcomes=[
  {id:'finance',name:'Finance',title:'Give Finance more room to think.',today:'Finance teams chase information, reconcile records and rebuild reporting packs before they can explain performance.',steps:['Assist: collect source records and prepare an evidence pack.','Automate: apply agreed checks and route mismatches.','Augment: support analysis, exception resolution and business partnering.'],artifact:'Finance exception & decision brief',issue:'Manual preparation delays a management review.',evidence:'Approved actuals · reconciliations · driver analysis',decision:'Finance owner validates the evidence and approves the narrative.',human:'Financial approvals and accounting judgements remain explicit.',measure:'Preparation time · rework · decision turnaround'},
  {id:'leadership',name:'Leadership & change',title:'Move from fragmented updates to clear decisions.',today:'Leaders receive reports from many sources while decisions, dependencies and benefits remain disconnected.',steps:['Assist: consolidate progress, risks and decision evidence.','Automate: identify overdue actions and missing ownership.','Augment: prepare options and implications for leadership review.'],artifact:'Executive decision & delivery brief',issue:'A milestone depends on an unresolved cross-team decision.',evidence:'Delivery plan · decision register · benefit baseline',decision:'Executive sponsor chooses an option and confirms accountability.',human:'Leaders own priorities and trade-offs.',measure:'Decision lead time · action closure · realised benefits'}];
 const tb=$('#outcome-tabs');if(tb){tb.innerHTML=outcomes.map((w,i)=>`<button data-id="${w.id}" aria-pressed="${i===0}">${w.name}</button>`).join('');
- const show=id=>{const w=outcomes.find(x=>x.id===id);$$('#outcome-tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));$('#outcome-flow').innerHTML=`<div><div class="eyebrow">${w.name}</div><h3 style="font-size:28px">${w.title}</h3><p style="color:var(--muted)">${w.today}</p><ol>${w.steps.map(s=>`<li>${s}</li>`).join('')}</ol><p class="metric"><b>Measure:</b> ${w.measure}</p></div><div class="side"><div class="eyebrow" style="color:var(--muted)">Illustrative work product</div><div class="sample"><h3>${w.artifact}</h3><dl><dt>What needs attention</dt><dd>${w.issue}</dd><dt>Evidence</dt><dd>${w.evidence}</dd><dt>Human decision</dt><dd>${w.decision}</dd></dl><div class="stamp">${w.human}</div></div></div>`};
+ const show=id=>{const w=outcomes.find(x=>x.id===id);$$('#outcome-tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));$('#outcome-flow').innerHTML=`<div><div class="eyebrow">${w.name}</div><h3 style="font-size:28px">${w.title}</h3><p style="color:var(--muted)">${w.today}</p><ol>${w.steps.map(s=>`<li>${s}</li>`).join('')}</ol><p class="metric"><b>Measure:</b> ${w.measure}</p></div><div class="side"><div class="eyebrow" style="color:var(--muted)">Example work product</div><div class="sample"><h3>${w.artifact}</h3><dl><dt>What needs attention</dt><dd>${w.issue}</dd><dt>Evidence</dt><dd>${w.evidence}</dd><dt>Human decision</dt><dd>${w.decision}</dd></dl><div class="stamp">${w.human}</div></div></div>`};
  tb.onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)};show('capacity')}
 
 // capacity calculator
@@ -50,7 +66,7 @@ const cf=['people','hours','reduction','review'];if($('#people')){const nf=new I
  cf.forEach(id=>document.getElementById(id).addEventListener('input',calc));calc()}
 
 // contact form: save to CRM (Supabase, insert-only), then deliver by email (FormSubmit)
-const f=$('#contact-form');if(f){f.action='https://formsubmit.co/'+AAP_CONFIG.email;
+const f=$('#contact-form');if(f){f.addEventListener('focusin',()=>track('form_start'),{once:true});f.action='https://formsubmit.co/'+AAP_CONFIG.email;
  if(location.search.includes('sent=1'))$('#sent').hidden=false;
  const next=f.querySelector('[name=_next]');if(next)next.value=location.origin+location.pathname+'?sent=1#form';
  let sending=false;
@@ -62,6 +78,7 @@ const f=$('#contact-form');if(f){f.action='https://formsubmit.co/'+AAP_CONFIG.em
   try{const c=new AbortController();setTimeout(()=>c.abort(),4000);
    await fetch(AAP_CONFIG.crmUrl,{method:'POST',signal:c.signal,keepalive:true,headers:{'apikey':AAP_CONFIG.crmKey,'Content-Type':'application/json','Prefer':'return=minimal'},
     body:JSON.stringify({name:v('name'),email:v('email'),organisation:v('organisation'),role:v('role'),interests:pr.join(', ')||null,message:v('message')})})}catch(e){/* email delivery still proceeds */}
+  track('enquiry_submit',pr[0]);
   sending=true;f.submit()})}
 $$('[data-email]').forEach(a=>{a.href='mailto:'+AAP_CONFIG.email;if(!a.textContent.trim())a.textContent=AAP_CONFIG.email});
 })();

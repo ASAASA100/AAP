@@ -1,7 +1,7 @@
 """AAP website v1.0 page builder. Run: python build.py  -> writes HTML into ./public"""
 from pathlib import Path
 OUT = Path(__file__).parent / "public"
-VER = "v1.7"
+VER = "v1.8"
 DOMAIN = "https://www.ascendingaipartners.com"
 NAV = [("index.html", "Home"), ("responsible-ai.html", "Responsible AI"),
        ("workflow-reengineering.html", "Workflow reengineering"), ("ai-native.html", "Becoming AI-native")]
@@ -20,7 +20,7 @@ def head(title, desc, path, ld=""):
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1.7">{ld}</head><body>
+<link rel="stylesheet" href="/assets/site.css?v=1.8">{ld}</head><body>
 <a class="skip" href="#main">Skip to content</a>"""
 
 
@@ -63,15 +63,15 @@ FOOTER = f"""<footer><div class="wrap"><div class="foot">
 <div><h4>Services</h4><a href="/responsible-ai.html">Responsible &amp; Trustworthy AI</a><a href="/responsible-ai.html#accountable">Accountable AI</a><a href="/workflow-reengineering.html">Workflow reengineering</a><a href="/ai-native.html">Becoming AI-native</a></div>
 <div><h4>Company</h4><a href="/#about">About</a><a href="/#approach">How we work</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></div>
 <div><h4>Contact</h4><a data-email></a><a href="https://www.linkedin.com/company/145444865/" target="_blank" rel="noopener">LinkedIn</a><a href="/contact.html">Book a diagnostic</a></div></div>
-<div class="foot-base"><span>© <span data-year>2026</span> Ascending AI Partners (AAP). All rights reserved.</span><span>Site {VER} · No analytics, no tracking cookies.</span></div></div></footer>"""
+<div class="foot-base"><span>© <span data-year>2026</span> Ascending AI Partners (AAP). All rights reserved.</span><span>Site {VER} · No cookies. Anonymous usage counts only.</span></div></div></footer>"""
 
 DIALOG = """<dialog id="offer-dialog" aria-labelledby="offer-title"><div class="dialog-top"><div><div class="eyebrow">AAP · Practical starter</div><h2 id="offer-title"></h2></div><button id="offer-close" class="dialog-close" type="button" aria-label="Close">✕</button></div><div id="offer-body"></div></dialog>"""
 
 def page(path, title, desc, body, starters=False, ld=None):
     html = head(title, desc, path, jsonld(path, title, desc, ld)) + header(path) + f'<main id="main">{body}</main>' + FOOTER
     if starters: html += DIALOG
-    html += '<script src="/assets/site.js?v=1.7" defer></script>'
-    if starters: html += '<script src="/assets/starters.js?v=1.7" defer></script>'
+    html += '<script src="/assets/site.js?v=1.8" defer></script>'
+    if starters: html += '<script src="/assets/starters.js?v=1.8" defer></script>'
     html += "</body></html>\n"
     (OUT / path).write_text(html, encoding="utf-8")
 
@@ -91,16 +91,15 @@ RAI_FAQ = [("Do we need AI governance if we only use off-the-shelf AI tools?", "
 home = """
 <section class="hero"><div class="wrap hero-grid"><div>
 <div class="eyebrow" style="color:var(--cyan)">Responsible AI · Workflow reengineering · AI-native operating models</div>
-<h1>Trustworthy AI,<br><em>built into the work.</em></h1>
-<p class="lead">We help leadership teams govern AI with confidence and redesign the work around it, so AI moves from scattered pilots to measurable, defensible business outcomes.</p>
+<h1>Know what AI is running in your business.<br><em>Who owns it. What it returns.</em></h1>
+<p class="lead">If your board or regulator asked tomorrow, could you show them? We make AI use visible and owned, then redesign the work around it, so scattered pilots become measurable, defensible business outcomes.</p>
 <div class="actions"><a class="btn btn-cyan" href="/contact.html">Book a diagnostic</a><a class="btn btn-ghost" href="#services">Explore our services ↓</a></div>
 <p class="hero-sub">Governance that speeds delivery up · Workflows fixed before they are automated · Value measured, not assumed</p></div>
-<div class="panel" aria-label="Illustration: the AAP path to AI-native"><div class="panel-top"><span>THE PATH TO AI-NATIVE</span><span><i class="dot"></i>AAP METHOD</span></div>
+<div class="panel" aria-label="The AAP path to AI-native"><div class="panel-top"><span>THE PATH TO AI-NATIVE</span><span><i class="dot"></i>AAP METHOD</span></div>
 <h3>Govern. Redesign. Scale.</h3>
 <div class="pline"><span class="n">01</span><div><b>Make AI risk visible and owned</b><small>Inventory, controls, named accountability</small></div><span class="pill">Govern</span></div>
 <div class="pline"><span class="n">02</span><div><b>Redesign one high-value workflow</b><small>Assist, augment, automate, with human decisions kept explicit</small></div><span class="pill">Redesign</span></div>
-<div class="pline"><span class="n">03</span><div><b>Prove it in 90 days, then scale</b><small>Baseline, evidence, go/no-go decision</small></div><span class="pill">Scale</span></div>
-<div class="meter">Illustrative operating-model maturity<div class="track"><i></i></div></div></div></div></section>
+<div class="pline"><span class="n">03</span><div><b>Prove it in 90 days, then scale</b><small>Baseline, evidence, go/no-go decision</small></div><span class="pill">Scale</span></div></div></div></section>
 
 <div class="strip"><div class="wrap"><b>Frameworks we work with</b><span>NIST AI RMF</span><span>ISO/IEC 42001</span><span>EU AI Act readiness</span><span>COBIT 2019</span><span>TOGAF</span><span>Lean Six Sigma</span></div></div>
 
@@ -134,8 +133,8 @@ home = """
 
 <section class="soft"><div class="wrap"><div class="intro reveal"><div><div class="eyebrow">Selected engagements</div><h2>Delivered in regulated, complex environments.</h2></div><p>Anonymised to respect client confidentiality. Detailed references are available on request.</p></div>
 <div class="grid-2">
-<div class="case reveal"><span class="tag">Financial services · Pillar bank</span><h3>Governance and delivery for a regulated transformation</h3><dl><dt>Focus</dt><dd>Programme governance, decision ownership and delivery assurance in a heavily regulated environment.</dd><dt>Outcome themes</dt><dd>Clearer accountability, faster decision cycles and stronger evidence for oversight.</dd></dl><p class="pending">Quantified outcomes will be published once validated with the client.</p></div>
-<div class="case reveal"><span class="tag">Telecommunications</span><h3>Digital transformation across operations and customer journeys</h3><dl><dt>Focus</dt><dd>Workflow redesign, programme leadership and change adoption across multiple business units.</dd><dt>Outcome themes</dt><dd>Reduced handoffs, better visibility of delivery and benefits tracked against baseline.</dd></dl><p class="pending">Quantified outcomes will be published once validated with the client.</p></div></div></div></section>
+<div class="case reveal"><span class="tag">Financial services · Pillar bank</span><h3>Governance and delivery for a regulated transformation</h3><dl><dt>Focus</dt><dd>Programme governance, decision ownership and delivery assurance in a heavily regulated environment.</dd><dt>What changed</dt><dd>Clearer accountability, faster decision cycles and stronger evidence for oversight.</dd></dl></div>
+<div class="case reveal"><span class="tag">Telecommunications</span><h3>Digital transformation across operations and customer journeys</h3><dl><dt>Focus</dt><dd>Workflow redesign, programme leadership and change adoption across multiple business units.</dd><dt>What changed</dt><dd>Reduced handoffs, better visibility of delivery and benefits tracked against baseline.</dd></dl></div></div></div></section>
 
 <section id="about"><div class="wrap founder"><div class="reveal"><div class="eyebrow">About AAP</div><h2>Led by practitioners who have run the programmes, not just advised on them.</h2>
 <p class="lead">Ascending AI Partners is led by a team with <b>150+ combined years of experience</b>: a CAIO (Chief AI Officer), Programme Director, AI Governance lead and Strategist, with experience across Insurance, Banking, Capital Markets, Retail, Telecommunications &amp; Media and Intelligent Enterprise Transformation.</p>
@@ -193,8 +192,7 @@ wf = """
 <div class="card reveal"><div class="num">AUTOMATE</div><h3>Run the bounded steps</h3><p>Execute repeatable rules with approvals, exception routes and a full record of what happened.</p></div></div></div></section>
 
 <section class="white"><div class="wrap"><div class="intro reveal"><div><div class="eyebrow">Where it applies</div><h2>Where could better work build a better business?</h2></div><p>Choose an outcome to see how the work could change, what people would receive and how improvement would be measured.</p></div>
-<div class="tabs" id="outcome-tabs" role="group" aria-label="Business outcomes"></div><div class="flow" id="outcome-flow" aria-live="polite"></div>
-<p class="legal" style="margin-top:16px">Illustrative workflows and work products. They describe proposed engagements, not deployed software or client results.</p></div></section>
+<div class="tabs" id="outcome-tabs" role="group" aria-label="Business outcomes"></div><div class="flow" id="outcome-flow" aria-live="polite"></div></div></section>
 
 <section><div class="wrap"><div class="intro reveal"><div><div class="eyebrow">The approach</div><h2>One workflow. Ninety days. A measurable decision.</h2></div><p>You leave each phase with something concrete.</p></div>
 <div class="grid-3">
@@ -208,8 +206,8 @@ wf = """
 <label>Hours per person each week<input id="hours" type="number" min="0" max="80" step="0.5" value="5"></label>
 <label>Assumed effort reduction (%)<input id="reduction" type="number" min="0" max="100" value="30"></label>
 <label>Added team review hours / week<input id="review" type="number" min="0" max="100000" step="0.5" value="5"></label></div>
-<div class="calc-out" aria-live="polite"><div class="eyebrow" style="color:var(--cyan)">Illustrative capacity hypothesis</div><strong id="capacity">25</strong><p style="font-size:16px;color:#fff;margin-top:10px">net team hours released each week</p><p id="formula"></p><p>Released capacity can go to analysis, customers and improvement. It is not automatically a cash saving or a headcount reduction.</p></div></div>
-<p class="legal" style="margin-top:14px">Editable assumptions, not an AAP forecast. Excludes build, training, transition and support effort.</p></div></section>
+<div class="calc-out" aria-live="polite"><div class="eyebrow" style="color:var(--cyan)">Capacity estimate</div><strong id="capacity">25</strong><p style="font-size:16px;color:#fff;margin-top:10px">net team hours released each week</p><p id="formula"></p><p>Released capacity can go to analysis, customers and improvement.</p></div></div>
+<p class="legal" style="margin-top:14px">Based on your assumptions, not an AAP forecast. Excludes build, training, transition and support effort.</p></div></section>
 """ + CTA
 
 # ---------------- AI NATIVE ----------------
@@ -265,9 +263,10 @@ privacy = """
 <section class="page-hero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / Privacy</div><h1>Privacy notice</h1><p class="lead">How Ascending AI Partners handles information on this website. Last updated 10 December 2026.</p></div></section>
 <section><div class="wrap" style="max-width:820px">
 <h3>Who we are</h3><p>Ascending AI Partners ("AAP"), Dublin, Ireland. Contact: <a data-email></a>.</p>
-<h3>What we collect</h3><p>Only what you choose to send through the contact form or by email: your name, work email, organisation, role and message. The website uses no analytics, advertising or tracking cookies.</p>
+<h3>What we collect</h3><p>Only what you choose to send through the contact form or by email: your name, work email, organisation, role and message. The website uses no cookies, no advertising trackers and no third-party analytics.</p>
+<h3>Usage counts</h3><p>To understand which pages and tools are useful, the site records anonymous counts of page views and of clicks on our contact, booking, email and starter-tool buttons. Each count holds the page address, the referring website's domain and any campaign tag in the link. We store no cookie, no visitor or device identifier and no IP address with these counts, so they cannot be linked to you or to an enquiry you send. If your browser sends a Do Not Track or Global Privacy Control signal, nothing is counted.</p>
 <h3>Why we use it</h3><p>To respond to your enquiry and, if you wish, to arrange and follow up a conversation. The lawful basis is our legitimate interest in responding to enquiries and, where relevant, steps taken at your request before entering into a contract.</p>
-<h3>Who processes it</h3><p>Contact-form submissions are stored in our enquiry database (Supabase, hosted in the EU, Frankfurt) and relayed to our inbox by a form-delivery service (FormSubmit). Meeting bookings are handled by Cal.com. Our website is hosted by Render and fonts are served by Google Fonts. These providers process limited technical data, such as IP addresses, to deliver their services.</p>
+<h3>Who processes it</h3><p>Contact-form submissions and the anonymous usage counts are stored in our database (Supabase, hosted in the EU, Frankfurt). Submissions are also relayed to our inbox by a form-delivery service (FormSubmit). Meeting bookings are handled by Cal.com. Our website is hosted by Render and fonts are served by Google Fonts. These providers process limited technical data, such as IP addresses, to deliver their services.</p>
 <h3>Starter tools</h3><p>The programme starter, accountability charter and introduction module run entirely in your browser. Nothing you type into them is sent to us or stored on a server.</p>
 <h3>Retention</h3><p>We keep enquiry correspondence for up to 24 months unless it becomes part of an engagement, or you ask us to delete it sooner.</p>
 <h3>Your rights</h3><p>Under the GDPR you can ask to access, correct or delete your data, object to or restrict its use, and lodge a complaint with the Data Protection Commission (dataprotection.ie). Email us to exercise these rights.</p>
@@ -285,7 +284,7 @@ page("privacy.html", "Privacy notice · AAP", "How Ascending AI Partners handles
 page("404.html", "Page not found · AAP", D, notfound)
 
 urls = ["", "llms.txt", "responsible-ai.html", "workflow-reengineering.html", "ai-native.html", "contact.html", "privacy.html"]
-(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{DOMAIN}/{u}</loc><lastmod>2026-12-09</lastmod></url>" for u in urls if not u.endswith(".txt")) + "</urlset>\n")
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{DOMAIN}/{u}</loc><lastmod>2026-12-10</lastmod></url>" for u in urls if not u.endswith(".txt")) + "</urlset>\n")
 bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
 (OUT / "robots.txt").write_text("# AAP: public marketing site. Search and AI answer engines are welcome.\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: {DOMAIN}/sitemap.xml\n")
 (OUT / "llms.txt").write_text(f"""# Ascending AI Partners (AAP)
