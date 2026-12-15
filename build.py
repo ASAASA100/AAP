@@ -1,7 +1,7 @@
 """AAP website v1.0 page builder. Run: python build.py  -> writes HTML into ./public"""
 from pathlib import Path
 OUT = Path(__file__).parent / "public"
-VER = "v1.11"
+VER = "v1.12"
 DOMAIN = "https://www.ascendingaipartners.com"
 NAV = [("index.html", "Home"), ("responsible-ai.html", "Responsible AI"),
        ("workflow-reengineering.html", "Workflow reengineering"), ("ai-native.html", "Becoming AI-native")]
@@ -20,7 +20,7 @@ def head(title, desc, path, ld=""):
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1.11">{ld}</head><body>
+<link rel="stylesheet" href="/assets/site.css?v=1.12">{ld}</head><body>
 <a class="skip" href="#main">Skip to content</a>"""
 
 
@@ -56,13 +56,13 @@ def header(path):
     links = "".join(f'<a href="/{"" if p=="index.html" else p}"{" aria-current=page" if p==path else ""}>{n}</a>' for p, n in NAV)
     return f"""<header class="site-header"><div class="wrap nav"><a class="brand" href="/" aria-label="AAP, Ascending AI Partners, home">{BRAND}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
-<nav class="menu" id="menu" aria-label="Main">{links}<a class="btn btn-primary" href="/contact.html"{" aria-current=page" if path=="contact.html" else ""}>Book a diagnostic</a></nav></div></header>"""
+<nav class="menu" id="menu" aria-label="Main">{links}<a class="btn btn-primary" href="/contact.html"{" aria-current=page" if path=="contact.html" else ""}>Book a Meeting</a></nav></div></header>"""
 
 FOOTER = f"""<footer><div class="wrap"><div class="foot">
 <div><a class="brand" href="/">{BRAND}</a><p style="margin-top:18px;max-width:340px">Responsible AI governance and workflow reengineering for organisations becoming AI-native. Based in Dublin, working across Ireland, the UK and Europe.</p></div>
 <div><h4>Services</h4><a href="/responsible-ai.html">Responsible &amp; Trustworthy AI</a><a href="/responsible-ai.html#accountable">Accountable AI</a><a href="/workflow-reengineering.html">Workflow reengineering</a><a href="/ai-native.html">Becoming AI-native</a></div>
 <div><h4>Company</h4><a href="/#about">About</a><a href="/our-ai.html">How we govern our own AI</a><a href="/#approach">How we work</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></div>
-<div><h4>Contact</h4><a data-email></a><a href="https://www.linkedin.com/company/145444865/" target="_blank" rel="noopener">LinkedIn</a><a href="/contact.html">Book a diagnostic</a></div></div>
+<div><h4>Contact</h4><a data-email></a><a href="https://www.linkedin.com/company/145444865/" target="_blank" rel="noopener">LinkedIn</a><a href="/contact.html">Book a Meeting</a></div></div>
 <div class="foot-base"><span>© <span data-year>2026</span> Ascending AI Partners (AAP). All rights reserved.</span><span>Site {VER} · No cookies. Anonymous usage counts only.</span></div></div></footer>"""
 
 DIALOG = """<dialog id="offer-dialog" aria-labelledby="offer-title"><div class="dialog-top"><div><div class="eyebrow">AAP · Practical starter</div><h2 id="offer-title"></h2></div><button id="offer-close" class="dialog-close" type="button" aria-label="Close">✕</button></div><div id="offer-body"></div></dialog>"""
@@ -70,13 +70,13 @@ DIALOG = """<dialog id="offer-dialog" aria-labelledby="offer-title"><div class="
 def page(path, title, desc, body, starters=False, ld=None):
     html = head(title, desc, path, jsonld(path, title, desc, ld)) + header(path) + f'<main id="main">{body}</main>' + FOOTER
     if starters: html += DIALOG
-    html += '<script src="/assets/site.js?v=1.11" defer></script>'
-    if starters: html += '<script src="/assets/starters.js?v=1.11" defer></script>'
+    html += '<script src="/assets/site.js?v=1.12" defer></script>'
+    if starters: html += '<script src="/assets/starters.js?v=1.12" defer></script>'
     html += "</body></html>\n"
     (OUT / path).write_text(html, encoding="utf-8")
 
 CTA = """<section class="tight"><div class="wrap"><div class="cta reveal"><div><div class="eyebrow" style="color:var(--cyan)">Start with one conversation</div><h2 style="color:#fff">Which AI decision or workflow needs a safer, faster path?</h2><p>A 45-minute diagnostic conversation: your priorities, your current AI use, and the one workflow where governance and redesign would pay back first. No obligation.</p></div>
-<div class="actions" style="margin:0"><a class="btn btn-cyan" href="/contact.html">Book a diagnostic</a><a class="btn btn-ghost" style="color:#fff;border-color:#5a68a8" data-booking hidden>Book a call directly</a><a class="btn btn-ghost" style="color:#fff;border-color:#5a68a8" data-email>Email us</a></div></div></div></section>"""
+<div class="actions" style="margin:0"><a class="btn btn-cyan" href="/contact.html">Book a Meeting</a><a class="btn btn-ghost" style="color:#fff;border-color:#5a68a8" data-booking hidden>Book a call directly</a><a class="btn btn-ghost" style="color:#fff;border-color:#5a68a8" data-email>Email us</a></div></div></div></section>"""
 
 HOME_FAQ = [("What does Ascending AI Partners do?", "Ascending AI Partners (AAP) is a Dublin-based advisory firm that helps organisations adopt AI responsibly. We design AI governance and accountability, redesign workflows so AI improves measurable outcomes, and guide organisations on the journey to an AI-native operating model."),
  ("Who is AAP for?", "Leadership teams and business-unit heads in regulated and complex organisations, including financial services, insurance, telecommunications and retail, who need AI to deliver value they can defend to a board or regulator."),
@@ -94,7 +94,7 @@ home = """
 <div class="eyebrow" style="color:var(--cyan)">Responsible AI · Workflow reengineering · AI-native operating models</div>
 <h1>Know what AI is running in your business.<br><em>Who owns it. What it returns.</em></h1>
 <p class="lead">If your board or regulator asked tomorrow, could you show them? We make AI use visible and owned, then redesign the work around it, so scattered pilots become measurable, defensible business outcomes.</p>
-<div class="actions"><a class="btn btn-cyan" href="/contact.html">Book a diagnostic</a><a class="btn btn-ghost" href="#scan">See the two-week Exposure Scan ↓</a></div>
+<div class="actions"><a class="btn btn-cyan" href="/contact.html">Book a Meeting</a><a class="btn btn-ghost" href="#scan">See the two-week Exposure Scan ↓</a></div>
 <p class="hero-sub">Governance that speeds delivery up · Workflows fixed before they are automated · Value measured, not assumed</p></div>
 <div class="panel" aria-label="The AAP path to AI-native"><div class="panel-top"><span>THE PATH TO AI-NATIVE</span><span><i class="dot"></i>AAP METHOD</span></div>
 <h3>Govern. Redesign. Scale.</h3>
@@ -149,7 +149,7 @@ home = """
 
 <section class="soft"><div class="wrap"><div class="intro reveal"><div><div class="eyebrow">Selected engagements</div><h2>Delivered in regulated, complex environments.</h2></div><p>Anonymised to respect client confidentiality. Detailed references are available on request.</p></div>
 <div class="grid-3">
-<div class="case reveal"><span class="tag">Asset management</span><h3>Enterprise AI rollout across six business functions</h3><dl><dt>Focus</dt><dd>Senior member of the firm's Enterprise AI Working Group, leading the rollout of Legora AI as the primary platform, supported by Microsoft Copilot, across operations, client reporting, audit, risk, compliance and legal.</dd><dt>What changed</dt><dd>AI use cases agreed with each head of function, then implemented and managed, with €0.5m in initial savings identified and tracked across all teams, alongside productivity gains. The work also introduced new ways of thinking about end-to-end processes across business units, improving speed to market.</dd></dl></div>
+<div class="case reveal"><span class="tag">Asset management · Legora AI</span><h3>Enterprise AI rollout across six business functions</h3><div class="proof"><span><b>6</b>functions live</span><span><b>€0.5m</b>initial savings identified &amp; tracked</span><span><b>2</b>platforms: Legora AI, Microsoft Copilot</span></div><dl><dt>Focus</dt><dd>Senior member of the firm's Enterprise AI Working Group, leading the rollout of Legora AI as the primary platform, supported by Microsoft Copilot, across operations, client reporting, audit, risk, compliance and legal.</dd><dt>What changed</dt><dd>AI use cases agreed with each head of function, then implemented and managed, with €0.5m in initial savings identified and tracked across all teams, alongside productivity gains. The work also introduced new ways of thinking about end-to-end processes across business units, improving speed to market.</dd></dl><a class="more" href="/our-ai.html#finance-brain">How we extend this to Finance →</a></div>
 <div class="case reveal"><span class="tag">Financial services · Pillar bank</span><h3>Governance and delivery for a regulated transformation</h3><dl><dt>Focus</dt><dd>Programme governance, decision ownership and delivery assurance in a heavily regulated environment.</dd><dt>What changed</dt><dd>Clearer accountability, faster decision cycles and stronger evidence for oversight.</dd></dl></div>
 <div class="case reveal"><span class="tag">Telecommunications</span><h3>Digital transformation across operations and customer journeys</h3><dl><dt>Focus</dt><dd>Workflow redesign, programme leadership and change adoption across multiple business units.</dd><dt>What changed</dt><dd>Reduced handoffs, better visibility of delivery and benefits tracked against baseline.</dd></dl></div></div></div></section>
 
@@ -281,7 +281,7 @@ contact = """
 our = """
 <section class="page-hero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / Our own AI</div><div class="eyebrow" style="color:var(--cyan)">How we govern our own AI</div>
 <h1>We run our own firm<br>on governed AI.</h1><p class="lead">Ascending AI Partners operates on an AI operating system we built and govern ourselves. It is the live testbed for the methods we bring to clients, and it lets a boutique firm work at scale without enterprise headcount.</p>
-<div class="actions"><a class="btn btn-cyan" href="/contact.html">Book a diagnostic</a><a class="btn btn-ghost" href="/#scan">See the Exposure Scan</a></div></div></section>
+<div class="actions"><a class="btn btn-cyan" href="/contact.html">Book a Meeting</a><a class="btn btn-ghost" href="/#scan">See the Exposure Scan</a></div></div></section>
 
 <section><div class="wrap"><div class="intro reveal"><div><div class="eyebrow">The operating system</div><h2>One governed control plane, not a collection of chat windows.</h2></div><p>Strategy, software engineering and knowledge management run through four layers. Governance sits inside the system, so every task is routed, recorded and checked the same way.</p></div>
 <div class="grid-4">
@@ -291,11 +291,24 @@ our = """
 <div class="card reveal"><div class="num">04 · PRESENTATION</div><h3>Outputs leaders can use</h3><p>Work is delivered as single-file executive consoles that open offline, all built to one design system.</p></div></div></div></section>
 
 <section class="white"><div class="wrap"><div class="intro reveal"><div><div class="eyebrow">Case study · Ascending AI Partners</div><h2>What it has produced for our own business.</h2></div><p>We are our own first client. The same workflows we propose to clients built this firm.</p></div>
-<div class="grid-3">
+<div class="grid-2">
 <div class="card reveal"><h3>Brand and web presence</h3><p>AAP's brand identity and this website, including its security, search and analytics foundations, were established through the operating system's workflows.</p></div>
 <div class="card reveal"><h3>Frameworks turned into tools</h3><p>PMI CPMAI v7 and EU AI Act frameworks were turned into interactive diagnostic applications. Alongside them, the AI ROI Blueprint Library holds 81 master blueprints across nine business domains, each with a step-by-step workflow, plus a multi-year ROI calculator by industry.</p></div>
+<div class="card reveal" id="finance-brain"><h3>Finance Team Brain (concept)</h3><p>Building on our Legora AI rollout experience, we designed how an agentic operating system extends from legal and compliance into Finance: order-to-cash, payables, receivables, treasury, FP&amp;A, reconciliation and regulatory reporting. It includes an accounts-payable workflow specification and a "Finance desktop of the future" interface concept.</p><p class="legal">An AAP design concept for client conversations, not a deployed client system.</p></div>
 <div class="card reveal"><h3>Insight to publication</h3><p>A thought-leadership pipeline turns captured insights into LinkedIn content, so reusable intellectual property builds with every engagement.</p></div></div>
 <p class="legal" style="margin-top:22px">Diagnostic applications support planning conversations. They do not determine legal classification, certify compliance or replace legal advice.</p></div></section>
+
+<section class="soft" id="ai-team"><div class="wrap"><div class="intro reveal"><div><div class="eyebrow">The AI team behind AAP</div><h2>Specialist AI agents, led by experienced people.</h2></div><p>Our consultants work with a bench of specialist AI agents, built on more than 30 governed skills. They prepare analysis, drafts and evidence; our people challenge it, decide and sign off. Every client deliverable has a named human owner.</p></div>
+<div class="grid-4">
+<div class="card reveal"><div class="num">CHIEF OF STAFF</div><h3>Coordination</h3><p>Turns email, calendar and meeting notes into a prioritised daily plan, decisions and actions.</p></div>
+<div class="card reveal"><div class="num">GOVERNANCE &amp; ETHICS</div><h3>Responsible AI</h3><p>Maps work against the EU AI Act, NIST AI RMF, COBIT and GDPR, and drafts risk registers and controls.</p></div>
+<div class="card reveal"><div class="num">TECHNOLOGY</div><h3>Architecture</h3><p>Enterprise and AI architecture: capability maps, build-or-buy options and target-state designs.</p></div>
+<div class="card reveal"><div class="num">TRANSFORMATION</div><h3>Change &amp; PMO</h3><p>Operating model, change readiness, SteerCo packs, RAID logs and benefits tracking.</p></div>
+<div class="card reveal"><div class="num">CYBERSECURITY</div><h3>Security</h3><p>Threat modelling, control reviews and third-party risk across ISO 27001, NIST CSF and DORA.</p></div>
+<div class="card reveal"><div class="num">BUSINESS ANALYSIS</div><h3>Process &amp; requirements</h3><p>Process mapping, requirements and automation analysis using BABOK, Lean and Six Sigma.</p></div>
+<div class="card reveal"><div class="num">ORCHESTRATOR</div><h3>Multi-domain advice</h3><p>Routes cross-cutting questions to two or three specialists and combines their views into one attributed answer.</p></div>
+<div class="card reveal"><div class="num">QUALITY GATE</div><h3>Definition of Good</h3><p>Checks every deliverable against fixed acceptance criteria before a person reviews and releases it.</p></div></div>
+<p class="legal" style="margin-top:20px">AI agents assist our consultants; they do not make client decisions. Client data is handled only in approved tools, under the engagement's agreed data rules.</p></div></section>
 
 <section><div class="wrap founder"><div class="reveal"><div class="eyebrow">Why it matters to you</div><h2>We ask clients for nothing we do not do ourselves.</h2><p class="lead">Routing, memory, controls and review gates are what we help clients put around their own AI. Ours run every day, on real commercial work.</p></div>
 <div class="reveal"><div class="principle"><b>Governed by design.</b><p>Controls are part of how work moves, not a review added at the end.</p></div><div class="principle"><b>Model-independent.</b><p>Tasks are routed on merit, and any model can be replaced.</p></div><div class="principle"><b>Evidence before delivery.</b><p>Nothing ships without passing its quality gate.</p></div></div></div></section>
@@ -323,7 +336,7 @@ page("responsible-ai.html", "Responsible & Trustworthy AI governance · AAP", "A
 page("workflow-reengineering.html", "Workflow reengineering with AI · AAP", "Redesign important workflows to assist, augment and automate, proven in a 90-day proof of value. Ascending AI Partners.", wf, ld=[service("Workflow reengineering with AI", "Redesign workflows to assist, augment and automate, proven in a 90-day proof of value.", "workflow-reengineering.html")])
 page("ai-native.html", "Becoming AI-native · AAP", "The five-stage journey from AI pilots to an AI-native operating model: maturity assessment, roadmap and AI literacy. Ascending AI Partners.", an, starters=True, ld=[service("AI-native transformation", "AI-native maturity assessment, operating model, roadmap and AI literacy.", "ai-native.html")])
 page("our-ai.html", "How we govern our own AI · AAP", "Ascending AI Partners runs on its own governed AI operating system: model routing, structured memory, built-in controls and quality gates.", our)
-page("contact.html", "Contact · Book a diagnostic · AAP", "Book a diagnostic conversation with Ascending AI Partners about responsible AI, workflow reengineering or becoming AI-native.", contact)
+page("contact.html", "Contact · Book a Meeting · AAP", "Book a Meeting conversation with Ascending AI Partners about responsible AI, workflow reengineering or becoming AI-native.", contact)
 page("privacy.html", "Privacy notice · AAP", "How Ascending AI Partners handles information on this website.", privacy)
 page("404.html", "Page not found · AAP", D, notfound)
 
