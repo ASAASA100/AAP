@@ -1,0 +1,7 @@
+# Reviewed false positives (AAP-SEC-GL-211226). Each value below is public by design:
+#  - IndexNow key: must be publicly served at /<key>.txt for IndexNow to work.
+#  - Supabase publishable key: browser key; RLS allows INSERT on public.aap_enquiries only (read/update/delete denied, tested 10 Dec 2026).
+# Only these exact findings are ignored; any new finding still fails the scan.
+963e91b6963c88ec7c7117c76f8d3920245c4193:.github/workflows/indexnow.yml:generic-api-key:21
+963e91b6963c88ec7c7117c76f8d3920245c4193:public/assets/site.js:generic-api-key:6
+fe606de2560628ef2815f78e79fd593b4fd4af69:build.py:generic-api-key:307
