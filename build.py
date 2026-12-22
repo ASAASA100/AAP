@@ -1,7 +1,7 @@
 """AAP website v1.0 page builder. Run: python build.py  -> writes HTML into ./public"""
 from pathlib import Path
 OUT = Path(__file__).parent / "public"
-VER = "v1.13"
+VER = "v1.14"
 DOMAIN = "https://www.ascendingaipartners.com"
 NAV = [("index.html", "Home"), ("responsible-ai.html", "Responsible AI"),
        ("workflow-reengineering.html", "Workflow reengineering"), ("ai-native.html", "Becoming AI-native")]
@@ -20,7 +20,7 @@ def head(title, desc, path, ld=""):
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1.13">{ld}</head><body>
+<link rel="stylesheet" href="/assets/site.css?v=1.14">{ld}</head><body>
 <a class="skip" href="#main">Skip to content</a>"""
 
 
@@ -70,8 +70,8 @@ DIALOG = """<dialog id="offer-dialog" aria-labelledby="offer-title"><div class="
 def page(path, title, desc, body, starters=False, ld=None):
     html = head(title, desc, path, jsonld(path, title, desc, ld)) + header(path) + f'<main id="main">{body}</main>' + FOOTER
     if starters: html += DIALOG
-    html += '<script src="/assets/site.js?v=1.13" defer></script>'
-    if starters: html += '<script src="/assets/starters.js?v=1.13" defer></script>'
+    html += '<script src="/assets/site.js?v=1.14" defer></script>'
+    if starters: html += '<script src="/assets/starters.js?v=1.14" defer></script>'
     html += "</body></html>\n"
     (OUT / path).write_text(html, encoding="utf-8")
 
@@ -309,6 +309,13 @@ our = """
 <div class="card reveal"><div class="num">ORCHESTRATOR</div><h3>Multi-domain advice</h3><p>Routes cross-cutting questions to two or three specialists and combines their views into one attributed answer.</p></div>
 <div class="card reveal"><div class="num">QUALITY GATE</div><h3>Definition of Good</h3><p>Checks every deliverable against fixed acceptance criteria before a person reviews and releases it.</p></div></div>
 <p class="legal" style="margin-top:20px">AI agents assist our consultants; they do not make client decisions. Client data is handled only in approved tools, under the engagement's agreed data rules.</p></div></section>
+
+<section class="white" id="assurance"><div class="wrap"><div class="intro reveal"><div><div class="eyebrow">Assurance</div><h2>Controls we operate today. Standards we are working towards.</h2></div><p>Evidence you can check on this site, not a badge. Our own firm is the first test of the governance we recommend.</p></div>
+<div class="grid-3">
+<div class="card reveal"><div class="num">DATA</div><h3>Minimal by design</h3><p>No cookies and no visitor identifiers. Usage counts are anonymous and respect Do Not Track and Global Privacy Control. Enquiries go to a store that accepts new records but cannot be read from the public website.</p></div>
+<div class="card reveal"><div class="num">ENGINEERING</div><h3>Hardened and scanned</h3><p>A strict content security policy, security headers set at the host, and automated secret scanning on every code change.</p></div>
+<div class="card reveal"><div class="num">PEOPLE</div><h3>Human accountability</h3><p>AI agents prepare; named people review and release. Every client deliverable has a human owner and passes a fixed acceptance check first.</p></div></div>
+<p class="legal" style="margin-top:20px"><b>Status:</b> AAP holds no ISO/IEC 27001, ISO/IEC 42001 or SOC 2 certification today. We are scoping alignment to ISO/IEC 27001 and ISO/IEC 42001, supported by GDPR and DORA third-party readiness evidence. We will state dates here once they are committed.</p></div></section>
 
 <section><div class="wrap founder"><div class="reveal"><div class="eyebrow">Why it matters to you</div><h2>We ask clients for nothing we do not do ourselves.</h2><p class="lead">Routing, memory, controls and review gates are what we help clients put around their own AI. Ours run every day, on real commercial work.</p></div>
 <div class="reveal"><div class="principle"><b>Governed by design.</b><p>Controls are part of how work moves, not a review added at the end.</p></div><div class="principle"><b>Model-independent.</b><p>Tasks are routed on merit, and any model can be replaced.</p></div><div class="principle"><b>Evidence before delivery.</b><p>Nothing ships without passing its quality gate.</p></div></div></div></section>
