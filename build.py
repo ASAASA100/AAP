@@ -1,7 +1,7 @@
 """AAP website v1.0 page builder. Run: python build.py  -> writes HTML into ./public"""
 from pathlib import Path
 OUT = Path(__file__).parent / "public"
-VER = "v1.12"
+VER = "v1.13"
 DOMAIN = "https://www.ascendingaipartners.com"
 NAV = [("index.html", "Home"), ("responsible-ai.html", "Responsible AI"),
        ("workflow-reengineering.html", "Workflow reengineering"), ("ai-native.html", "Becoming AI-native")]
@@ -20,7 +20,7 @@ def head(title, desc, path, ld=""):
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1.12">{ld}</head><body>
+<link rel="stylesheet" href="/assets/site.css?v=1.13">{ld}</head><body>
 <a class="skip" href="#main">Skip to content</a>"""
 
 
@@ -70,24 +70,24 @@ DIALOG = """<dialog id="offer-dialog" aria-labelledby="offer-title"><div class="
 def page(path, title, desc, body, starters=False, ld=None):
     html = head(title, desc, path, jsonld(path, title, desc, ld)) + header(path) + f'<main id="main">{body}</main>' + FOOTER
     if starters: html += DIALOG
-    html += '<script src="/assets/site.js?v=1.12" defer></script>'
-    if starters: html += '<script src="/assets/starters.js?v=1.12" defer></script>'
+    html += '<script src="/assets/site.js?v=1.13" defer></script>'
+    if starters: html += '<script src="/assets/starters.js?v=1.13" defer></script>'
     html += "</body></html>\n"
     (OUT / path).write_text(html, encoding="utf-8")
 
-CTA = """<section class="tight"><div class="wrap"><div class="cta reveal"><div><div class="eyebrow" style="color:var(--cyan)">Start with one conversation</div><h2 style="color:#fff">Which AI decision or workflow needs a safer, faster path?</h2><p>A 45-minute diagnostic conversation: your priorities, your current AI use, and the one workflow where governance and redesign would pay back first. No obligation.</p></div>
+CTA = """<section class="tight"><div class="wrap"><div class="cta reveal"><div><div class="eyebrow" style="color:var(--cyan)">Start with one conversation</div><h2 style="color:#fff">Which AI decision or workflow needs a safer, faster path?</h2><p>A free 45-minute conversation: your priorities, your current AI use, and the one workflow where governance and redesign would pay back first. No obligation.</p></div>
 <div class="actions" style="margin:0"><a class="btn btn-cyan" href="/contact.html">Book a Meeting</a><a class="btn btn-ghost" style="color:#fff;border-color:#5a68a8" data-booking hidden>Book a call directly</a><a class="btn btn-ghost" style="color:#fff;border-color:#5a68a8" data-email>Email us</a></div></div></div></section>"""
 
 HOME_FAQ = [("What does Ascending AI Partners do?", "Ascending AI Partners (AAP) is a Dublin-based advisory firm that helps organisations adopt AI responsibly. We design AI governance and accountability, redesign workflows so AI improves measurable outcomes, and guide organisations on the journey to an AI-native operating model."),
  ("Who is AAP for?", "Leadership teams and business-unit heads in regulated and complex organisations, including financial services, insurance, telecommunications and retail, who need AI to deliver value they can defend to a board or regulator."),
  ("What is responsible and trustworthy AI governance?", "It is the set of owners, policies, controls, evaluations and monitoring that make AI use visible and accountable. AAP builds it on recognised frameworks such as the NIST AI Risk Management Framework, ISO/IEC 42001 and COBIT 2019."),
  ("What does becoming AI-native mean?", "An AI-native organisation designs its workflows, roles, data and governance around what AI can do, and improves them continuously. AAP describes the path in five stages: Explore, Assist, Augment, Automate and AI-native."),
- ("How does an engagement start?", "With a free 45-minute diagnostic conversation. Most clients then take the AI Exposure Scan: two weeks, one business unit, fixed fee of €5,000 excluding VAT, delivering an AI inventory, risk register, board scorecard and workflow shortlist. A 90-day proof of value on one workflow follows, ending in a go/no-go decision backed by evidence."),
- ("What does the AI Exposure Scan cost?", "The AI Exposure Scan is a fixed fee of €5,000 excluding VAT for one business unit over two weeks.")]
+ ("How does an engagement start?", "With a free 45-minute conversation. Most clients then take the AI Exposure Scan: two weeks, one business unit, fixed fee of €4,995 excluding VAT, delivering an AI inventory, risk register, board scorecard and workflow shortlist. A 90-day proof of value on one workflow follows, ending in a go/no-go decision backed by evidence."),
+ ("What does the AI Exposure Scan cost?", "The AI Exposure Scan is a fixed fee of €4,995 excluding VAT for one business unit over two weeks.")]
 RAI_FAQ = [("Do we need AI governance if we only use off-the-shelf AI tools?", "Yes. Most AI risk comes from how tools are used: the data people put in, the decisions outputs influence, and whether anyone checks the results. Governance covers use, not just models you build."),
  ("Will AI governance slow our teams down?", "Designed well, it does the opposite. Clear rules, owners and release criteria remove the uncertainty that stalls approvals. Controls are sized to the risk of each use case."),
  ("Can AAP tell us whether we comply with the EU AI Act?", "AAP assesses readiness and builds the governance, evidence and controls that compliance relies on. Legal classification and compliance determinations should be confirmed with your legal advisers; AAP works alongside them."),
- ("How long does a first AI governance engagement take?", "The AI Exposure Scan takes two weeks for one business unit at a fixed fee of €5,000 excluding VAT. Wider scopes typically take up to four weeks, depending on access to stakeholders.")]
+ ("How long does a first AI governance engagement take?", "The AI Exposure Scan takes two weeks for one business unit at a fixed fee of €4,995 excluding VAT. Wider scopes typically take up to four weeks, depending on access to stakeholders.")]
 # ---------------- HOME ----------------
 home = """
 <section class="hero"><div class="wrap hero-grid"><div>
@@ -111,7 +111,7 @@ home = """
 <div class="problem reveal"><h3>Automating broken work</h3><p>Putting AI on top of a fragmented process makes the mess faster. The workflow has to be fixed first.</p></div></div></div></section>
 
 <section id="scan" class="white"><div class="wrap"><div class="intro reveal"><div><div class="eyebrow">Start here</div><h2>The AI Exposure Scan. Two weeks. Fixed fee.</h2></div><p>One business unit, examined with the people who run it. You finish with a clear view of what AI is in use, where the risk sits, who owns it and where the value is.</p></div>
-<div class="scan reveal"><div class="scan-price"><div class="eyebrow" style="color:var(--cyan)">AI Exposure Scan</div><strong>€5,000</strong><p>Fixed fee, excluding VAT · two weeks · one business unit</p><a class="btn btn-cyan" href="/contact.html">Book the Exposure Scan</a></div>
+<div class="scan reveal"><div class="scan-price"><div class="eyebrow" style="color:var(--cyan)">AI Exposure Scan</div><strong>€4,995</strong><p>Fixed fee, excluding VAT · two weeks · one business unit</p><a class="btn btn-cyan" href="/contact.html">Book the Exposure Scan</a></div>
 <div><h3>What you leave with</h3><ul><li><b>AI inventory:</b> every AI use in the unit, with purpose, data and owner</li><li><b>Risk register:</b> risks classified, with control gaps and named owners</li><li><b>Board scorecard:</b> exposure, ownership and value on one page</li><li><b>Workflow shortlist:</b> up to three workflows where redesign would pay back first</li></ul></div></div>
 <h3 class="reveal" style="margin:48px 0 20px">One scan. Three readers.</h3>
 <div class="grid-3">
@@ -120,8 +120,8 @@ home = """
 <div class="card reveal"><div class="num">OPERATIONS &amp; FINANCE</div><h3>Where the value is</h3><p>The workflow shortlist names the work worth redesigning first, with a baseline and a value hypothesis to test.</p></div></div>
 <h3 class="reveal" style="margin:48px 0 20px">How engagements build</h3>
 <div class="steps">
-<div class="step reveal"><div class="wk">45 minutes · no charge</div><h3>Diagnostic conversation</h3><p>Your priorities, your current AI use and whether a scan is the right first step.</p></div>
-<div class="step reveal"><div class="wk">2 weeks · €5,000</div><h3>AI Exposure Scan</h3><p>Inventory, risk register, board scorecard and workflow shortlist for one business unit.</p></div>
+<div class="step reveal"><div class="wk">45 minutes · no charge</div><h3>Introductory conversation</h3><p>Your priorities, your current AI use and whether a scan is the right first step.</p></div>
+<div class="step reveal"><div class="wk">2 weeks · €4,995</div><h3>AI Exposure Scan</h3><p>Inventory, risk register, board scorecard and workflow shortlist for one business unit.</p></div>
 <div class="step reveal"><div class="wk">90 days · scoped after the scan</div><h3>Proof of value</h3><p>One workflow redesigned and proven against a baseline, ending in a go/no-go decision.</p></div>
 <div class="step reveal"><div class="wk">Ongoing · by agreement</div><h3>Scale</h3><p>Governance, operating model and capability built out across further units.</p></div></div></div></section>
 
@@ -164,7 +164,7 @@ home = """
 rai = """
 <section class="page-hero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / Responsible AI</div><div class="eyebrow" style="color:var(--cyan)">Service 01 · Govern</div>
 <h1>Responsible &amp; Trustworthy AI</h1><p class="lead">Make AI risk visible, owned and manageable, so your organisation can adopt AI with confidence and show its regulators, board and customers how it is controlled.</p>
-<div class="actions"><a class="btn btn-cyan" href="/contact.html">Book a governance diagnostic</a><button class="btn btn-ghost" data-offer="responsible">Try the programme starter</button></div></div></section>
+<div class="actions"><a class="btn btn-cyan" href="/contact.html">Book a governance conversation</a><button class="btn btn-ghost" data-offer="responsible">Try the programme starter</button></div></div></section>
 
 <section><div class="wrap"><div class="intro reveal"><div><div class="eyebrow">Outcomes</div><h2>Governance that speeds delivery up.</h2></div><p>Good governance removes uncertainty. Teams know what is allowed, who decides, and what evidence they need, so approved use cases move faster.</p></div>
 <div class="grid-4">
@@ -185,7 +185,7 @@ rai = """
 <div class="actions"><button class="btn btn-primary" data-offer="accountable">Draft an accountability charter</button></div></div>
 <div class="card reveal"><h3>The accountability charter</h3><ul><li><b>Owners:</b> business outcome, system, data, approver and escalation</li><li><b>Authority:</b> draft only, recommend, or execute bounded rules</li><li><b>Stop conditions:</b> when the AI must halt and escalate</li><li><b>Evidence:</b> sources, versions, decisions and approvals logged</li><li><b>Review:</b> outcome and guardrail scorecards on a set cadence</li></ul><p class="legal">Starting engagement: an accountability design workshop for one workflow.</p></div></div></section>
 
-<section class="white"><div class="wrap"><div class="scan reveal"><div class="scan-price"><div class="eyebrow" style="color:var(--cyan)">Start here · AI Exposure Scan</div><strong>€5,000</strong><p>Fixed fee, excluding VAT · two weeks · one business unit</p><a class="btn btn-cyan" href="/contact.html">Book the Exposure Scan</a></div><div><h3>The first two weeks of governance</h3><p>AI inventory, risk register, board scorecard and a shortlist of workflows worth redesigning, for one business unit.</p><a class="more" href="/#scan">See what the scan covers →</a></div></div></div></section>
+<section class="white"><div class="wrap"><div class="scan reveal"><div class="scan-price"><div class="eyebrow" style="color:var(--cyan)">Start here · AI Exposure Scan</div><strong>€4,995</strong><p>Fixed fee, excluding VAT · two weeks · one business unit</p><a class="btn btn-cyan" href="/contact.html">Book the Exposure Scan</a></div><div><h3>The first two weeks of governance</h3><p>AI inventory, risk register, board scorecard and a shortlist of workflows worth redesigning, for one business unit.</p><a class="more" href="/#scan">See what the scan covers →</a></div></div></div></section>
 
 <section class="soft"><div class="wrap"><div class="intro reveal"><div><div class="eyebrow">Deliverables</div><h2>What you leave with.</h2></div><p>Practical artefacts your teams use, not a report that sits on a shelf.</p></div>
 <div class="grid-3">
@@ -256,12 +256,12 @@ an = """
 # ---------------- CONTACT ----------------
 contact = """
 <section class="page-hero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / Contact</div><div class="eyebrow" style="color:var(--cyan)">Contact</div>
-<h1>Let's find your starting point.</h1><p class="lead">Tell us about the AI decision, risk or workflow on your mind. We'll reply within two working days to arrange a diagnostic conversation.</p></div></section>
+<h1>Let's find your starting point.</h1><p class="lead">Tell us about the AI decision, risk or workflow on your mind. We'll reply within two working days to arrange a conversation.</p></div></section>
 <section id="form"><div class="wrap contact-grid"><div>
 <div class="contact-way"><div class="icon">✉</div><div><b>Email</b><br><a data-email></a></div></div>
-<div class="contact-way" ><div class="icon">☎</div><div><b>Book a call</b><br><a data-booking hidden>Choose a time that suits you</a><span class="legal" style="display:block">A 45-minute diagnostic conversation, by video.</span></div></div>
+<div class="contact-way" ><div class="icon">☎</div><div><b>Book a call</b><br><a data-booking hidden>Choose a time that suits you</a><span class="legal" style="display:block">A 45-minute conversation, by video.</span></div></div>
 <div class="contact-way"><div class="icon">⌖</div><div><b>Location</b><br>Dublin, Ireland. Working across Ireland, the UK and Europe.</div></div>
-<h3 style="margin-top:36px">What happens next</h3><ol style="color:var(--muted);padding-left:20px"><li>We review your note and reply within two working days.</li><li>A 45-minute diagnostic conversation.</li><li>A short written summary of options and a suggested first step.</li></ol></div>
+<h3 style="margin-top:36px">What happens next</h3><ol style="color:var(--muted);padding-left:20px"><li>We review your note and reply within two working days.</li><li>A 45-minute conversation.</li><li>A short written summary of options and a suggested first step.</li></ol></div>
 <form class="form" id="contact-form" method="POST" action="#">
 <div class="notice" id="sent" hidden role="status"><b>Thank you.</b> Your message has been sent. We'll be in touch within two working days.</div>
 <input type="hidden" name="_subject" value="New enquiry from ascendingaipartners.com"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="true"><input type="hidden" name="_next" value=""><input type="hidden" name="Interests" value="">
@@ -293,10 +293,10 @@ our = """
 <section class="white"><div class="wrap"><div class="intro reveal"><div><div class="eyebrow">Case study · Ascending AI Partners</div><h2>What it has produced for our own business.</h2></div><p>We are our own first client. The same workflows we propose to clients built this firm.</p></div>
 <div class="grid-2">
 <div class="card reveal"><h3>Brand and web presence</h3><p>AAP's brand identity and this website, including its security, search and analytics foundations, were established through the operating system's workflows.</p></div>
-<div class="card reveal"><h3>Frameworks turned into tools</h3><p>PMI CPMAI v7 and EU AI Act frameworks were turned into interactive diagnostic applications. Alongside them, the AI ROI Blueprint Library holds 81 master blueprints across nine business domains, each with a step-by-step workflow, plus a multi-year ROI calculator by industry.</p></div>
+<div class="card reveal"><h3>Frameworks turned into tools</h3><p>PMI CPMAI v7 and EU AI Act frameworks were turned into interactive assessment applications. Alongside them, the AI ROI Blueprint Library holds 81 master blueprints across nine business domains, each with a step-by-step workflow, plus a multi-year ROI calculator by industry.</p></div>
 <div class="card reveal" id="finance-brain"><h3>Finance Team Brain (concept)</h3><p>Building on our Legora AI rollout experience, we designed how an agentic operating system extends from legal and compliance into Finance: order-to-cash, payables, receivables, treasury, FP&amp;A, reconciliation and regulatory reporting. It includes an accounts-payable workflow specification and a "Finance desktop of the future" interface concept.</p><p class="legal">An AAP design concept for client conversations, not a deployed client system.</p></div>
 <div class="card reveal"><h3>Insight to publication</h3><p>A thought-leadership pipeline turns captured insights into LinkedIn content, so reusable intellectual property builds with every engagement.</p></div></div>
-<p class="legal" style="margin-top:22px">Diagnostic applications support planning conversations. They do not determine legal classification, certify compliance or replace legal advice.</p></div></section>
+<p class="legal" style="margin-top:22px">These applications support planning conversations. They do not determine legal classification, certify compliance or replace legal advice.</p></div></section>
 
 <section class="soft" id="ai-team"><div class="wrap"><div class="intro reveal"><div><div class="eyebrow">The AI team behind AAP</div><h2>Specialist AI agents, led by experienced people.</h2></div><p>Our consultants work with a bench of specialist AI agents, built on more than 30 governed skills. They prepare analysis, drafts and evidence; our people challenge it, decide and sign off. Every client deliverable has a named human owner.</p></div>
 <div class="grid-4">
@@ -330,7 +330,7 @@ privacy = """
 notfound = """<section class="page-hero"><div class="wrap"><h1>Page not found</h1><p class="lead">The page you were looking for has moved or doesn't exist.</p><div class="actions"><a class="btn btn-cyan" href="/">Go to the home page</a></div></div></section>"""
 
 D = "Responsible and trustworthy AI governance, workflow reengineering and the journey to becoming AI-native. Ascending AI Partners, Dublin."
-SCAN_LD = dict(service("AI Exposure Scan", "Two-week fixed-fee assessment of one business unit: AI inventory, risk register, board scorecard and workflow shortlist.", "#scan"), offers={"@type": "Offer", "price": "5000", "priceCurrency": "EUR", "description": "Fixed fee excluding VAT, one business unit, two weeks"})
+SCAN_LD = dict(service("AI Exposure Scan", "Two-week fixed-fee assessment of one business unit: AI inventory, risk register, board scorecard and workflow shortlist.", "#scan"), offers={"@type": "Offer", "price": "4995", "priceCurrency": "EUR", "description": "Fixed fee excluding VAT, one business unit, two weeks"})
 page("index.html", "Ascending AI Partners · Trustworthy AI, built into the work", D, home, ld=[faq(HOME_FAQ), SCAN_LD])
 page("responsible-ai.html", "Responsible & Trustworthy AI governance · AAP", "AI inventory, risk and controls, accountability charters and EU AI Act readiness, designed to speed adoption up. Ascending AI Partners.", rai, starters=True, ld=[service("Responsible & Trustworthy AI governance", "AI inventory, risk and control design, accountability charters and EU AI Act readiness.", "responsible-ai.html"), faq(RAI_FAQ)])
 page("workflow-reengineering.html", "Workflow reengineering with AI · AAP", "Redesign important workflows to assist, augment and automate, proven in a 90-day proof of value. Ascending AI Partners.", wf, ld=[service("Workflow reengineering with AI", "Redesign workflows to assist, augment and automate, proven in a 90-day proof of value.", "workflow-reengineering.html")])
@@ -354,13 +354,13 @@ bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBo
 - [Becoming AI-native]({DOMAIN}/ai-native.html): five-stage journey (Explore, Assist, Augment, Automate, AI-native); maturity assessment, operating model, AI literacy.
 
 ## Entry offer
-- [AI Exposure Scan]({DOMAIN}/#scan): two weeks, one business unit, fixed fee of EUR 5,000 excluding VAT. Delivers an AI inventory, risk register, board scorecard and a shortlist of up to three workflows to redesign.
+- [AI Exposure Scan]({DOMAIN}/#scan): two weeks, one business unit, fixed fee of EUR 4,995 excluding VAT. Delivers an AI inventory, risk register, board scorecard and a shortlist of up to three workflows to redesign.
 
 ## How AAP runs
 - [How we govern our own AI]({DOMAIN}/our-ai.html): AAP operates on its own governed multi-agent AI operating system (model routing, structured memory, run-time secrets, quality gates).
 
 ## Key facts
-- Engagements start with a free 45-minute diagnostic conversation, then the AI Exposure Scan, then a 90-day proof of value on one workflow.
+- Engagements start with a free 45-minute conversation, then the AI Exposure Scan, then a 90-day proof of value on one workflow.
 - Principles: measure it or it did not happen; shorten the path to value; build governance in, do not bolt it on.
 - AAP does not certify legal compliance; legal classification is confirmed with the client's legal advisers.
 
